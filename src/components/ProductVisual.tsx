@@ -28,7 +28,7 @@ function SilhouetteArtwork({
     case 'loafer':
     case 'monkstrap':
       return (
-        <svg viewBox="0 0 180 180" className="w-36 h-36 opacity-85" aria-hidden="true">
+        <svg viewBox="0 0 180 180" className="w-24 h-24 sm:w-28 sm:h-28 opacity-85" aria-hidden="true">
           <path d="M22 108 L46 78 C58 84 70 86 84 82 L106 66 L146 84 C156 89 162 96 162 106 L162 114 L22 114 Z" {...common} />
           <path d="M22 114 L162 114 L160 124 L106 124 L102 119 L52 119 L48 124 L22 124 Z" {...common} />
           <path d="M88 86 L124 88" {...common} />
@@ -48,7 +48,7 @@ function SilhouetteArtwork({
     case 'agbada':
     case 'blazer':
       return (
-        <svg viewBox="0 0 180 180" className="w-36 h-36 opacity-85" aria-hidden="true">
+        <svg viewBox="0 0 180 180" className="w-24 h-24 sm:w-28 sm:h-28 opacity-85" aria-hidden="true">
           <path d="M68 30 L90 38 L112 30 L138 46 L152 108 L132 112 L124 72 L124 148 L56 148 L56 72 L48 112 L28 108 L42 46 Z" {...common} />
           <line x1="90" y1="38" x2="90" y2="96" {...common} />
           {silhouette === 'agbada' && (
@@ -73,7 +73,7 @@ function SilhouetteArtwork({
     case 'gown':
     case 'blouse':
       return (
-        <svg viewBox="0 0 180 180" className="w-36 h-36 opacity-85" aria-hidden="true">
+        <svg viewBox="0 0 180 180" className="w-24 h-24 sm:w-28 sm:h-28 opacity-85" aria-hidden="true">
           {silhouette === 'blouse' ? (
             <>
               <path d="M64 38 L90 54 L116 38 L146 62 L134 114 L118 110 L116 78 L116 138 L64 138 L64 78 L62 110 L46 114 L34 62 Z" {...common} />
@@ -96,7 +96,7 @@ function SilhouetteArtwork({
     case 'clutch':
     default:
       return (
-        <svg viewBox="0 0 180 180" className="w-36 h-36 opacity-85" aria-hidden="true">
+        <svg viewBox="0 0 180 180" className="w-24 h-24 sm:w-28 sm:h-28 opacity-85" aria-hidden="true">
           {silhouette === 'clutch' ? (
             <>
               <rect x="34" y="68" width="112" height="72" rx="3" {...common} />
@@ -164,7 +164,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   return (
     <div
-      className={`relative w-full h-full flex flex-col justify-between p-6 overflow-hidden ${className}`}
+      className={`relative w-full h-full flex flex-col justify-between p-4 sm:p-5 overflow-hidden ${className}`}
       style={{
         background: isDarkSwatch
           ? 'linear-gradient(155deg, #211E1A 0%, #141311 100%)'
@@ -172,15 +172,15 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       }}
     >
       <div
-        className="absolute inset-3 pointer-events-none"
+        className="absolute inset-2.5 rounded-xl pointer-events-none"
         style={{
           border: `1px solid ${isDarkSwatch ? 'rgba(213, 188, 135, 0.22)' : 'rgba(138, 106, 46, 0.2)'}`,
         }}
       />
 
-      <div className="relative z-10 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase">
-        <span className={subTextTone}>{CATEGORY_LABELS[product.category]}</span>
-        <span className={`${subTextTone} tabular-nums`}>{product.sku}</span>
+      <div className="relative z-10 flex items-center justify-between text-[10px] tracking-[0.12em] uppercase">
+        <span className={`${subTextTone} truncate`}>{CATEGORY_LABELS[product.category]}</span>
+        <span className={`${subTextTone} tabular-nums shrink-0`}>{product.sku}</span>
       </div>
 
       <div
@@ -189,23 +189,23 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       >
         <SilhouetteArtwork silhouette={product.silhouette} strokeColor={strokeColor} />
         {showArchiveLabel && (
-          <p className={`mt-1 font-serif text-lg tracking-wide text-center ${textTone}`}>
+          <p className={`mt-1 font-serif text-base tracking-wide text-center ${textTone}`}>
             {product.colorName}
           </p>
         )}
       </div>
 
-      <div className="relative z-10 flex items-center justify-between text-xs">
-        <span className={`flex items-center gap-2 ${subTextTone}`}>
+      <div className="relative z-10 flex items-center justify-between text-[11px]">
+        <span className={`flex items-center gap-1.5 ${subTextTone} truncate`}>
           <span
-            className="inline-block w-3 h-3 rounded-full border border-black/15"
+            className="inline-block w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
             style={{ backgroundColor: product.colorHex }}
             aria-hidden="true"
           />
-          Atelier Edition
+          Atelier
         </span>
-        <span className={subTextTone} style={{ borderColor: bgTone }}>
-          Photo Ready
+        <span className={`${subTextTone} shrink-0`} style={{ borderColor: bgTone }}>
+          Ready
         </span>
       </div>
     </div>

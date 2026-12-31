@@ -15,6 +15,7 @@ export const HERO_IMAGE_URL = '/src/assets/images/hero_montu_allure_179867016853
 export const STORAGE_KEYS = {
   PRODUCTS: 'montu_allure_products_v1',
   CART: 'montu_allure_cart_v1',
+  WISHLIST: 'montu_allure_wishlist_v1',
   SITE_CONTENT: 'montu_allure_site_content_v1',
   ORDERS: 'montu_allure_orders_v1',
   THEME: 'montu_allure_theme_v1',
@@ -86,6 +87,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   openingHours: 'Mon – Sat: 9:30am – 7:00pm · Sun: 1:00pm – 6:00pm',
   footerAbout:
     "A modern Nigerian fashion boutique curating men's shoes, tailored menswear, women's occasion wear, and structured leather handbags.",
+  instagramHandle: '@montuallure',
+  tiktokHandle: '@montuallure',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=14+Admiralty+Way+Lekki+Phase+1+Lagos+Nigeria',
+  paymentMethodsNote:
+    'Instant NGN Bank Transfer, POS on Lekki Pickup, or Verified Pay-on-Delivery within Lagos.',
+  returnPolicySummary:
+    'Unworn pieces with original tags and packaging qualify for a 48-hour size exchange or boutique credit. Custom-tailored Senator & Agbada orders include complimentary fitting adjustments in Lekki.',
   heroKicker: 'Lagos Boutique · Nationwide Delivery',
   heroHeadline: 'Elegance in Every Detail.',
   heroSubtitle:
@@ -391,3 +400,61 @@ export function generateOrderRef(): string {
   const num = Math.floor(1000 + Math.random() * 9000);
   return `MA-${num}`;
 }
+
+export interface SizeGuideData {
+  title: string;
+  headers: string[];
+  rows: string[][];
+  fitNote: string;
+}
+
+export const SIZE_GUIDES: Record<CategoryId, SizeGuideData> = {
+  'mens-shoes': {
+    title: "Men's Footwear Conversion (EU / UK / Foot Length)",
+    headers: ['EU', 'UK', 'US', 'Foot Length'],
+    rows: [
+      ['EU 40', '6.5', '7.5', '25.4 cm'],
+      ['EU 41', '7.5', '8.5', '26.0 cm'],
+      ['EU 42', '8', '9', '26.7 cm'],
+      ['EU 43', '9', '10', '27.3 cm'],
+      ['EU 44', '9.5', '10.5', '28.0 cm'],
+      ['EU 45', '10.5', '11.5', '28.7 cm'],
+    ],
+    fitNote: 'True to European dress-shoe sizing. If between sizes or wearing thick socks, size up.',
+  },
+  'mens-clothing': {
+    title: "Men's Tailoring Measurements (Inches)",
+    headers: ['Size', 'Chest', 'Shoulder', 'Length'],
+    rows: [
+      ['S', '38"', '17.0"', '34"'],
+      ['M', '40–41"', '17.8"', '35"'],
+      ['L', '42–43"', '18.5"', '36"'],
+      ['XL', '44–46"', '19.3"', '37"'],
+      ['XXL', '47–49"', '20.2"', '38"'],
+    ],
+    fitNote: 'Cut for a clean, breathable silhouette. Custom sleeve or trouser lengths can be requested on WhatsApp.',
+  },
+  'womens-clothing': {
+    title: "Women's Occasion Sizing (UK / Measurements)",
+    headers: ['UK Size', 'Bust', 'Waist', 'Hips'],
+    rows: [
+      ['UK 8', '33–34"', '26–27"', '36–37"'],
+      ['UK 10', '35–36"', '28–29"', '38–39"'],
+      ['UK 12', '37–38"', '30–31"', '40–41"'],
+      ['UK 14', '39–41"', '32–34"', '42–44"'],
+      ['UK 16', '42–44"', '35–37"', '45–47"'],
+    ],
+    fitNote: 'Tailored UK fit. Message our concierge for exact dress length or bust/hip guidance.',
+  },
+  bags: {
+    title: 'Bag Dimensions & Everyday Capacity',
+    headers: ['Format', 'Width', 'Height', 'Fits'],
+    rows: [
+      ['Mini (22cm)', '22 cm', '16 cm', 'Phone, cards, keys, compact'],
+      ['One Size (24cm)', '24 cm', '17 cm', 'Pro Max phone, wallet, sunglasses'],
+      ['Classic (28cm)', '28 cm', '21 cm', 'All essentials, small tablet, pouch'],
+      ['Large (38cm)', '38 cm', '28 cm', '14" laptop, notebook, cosmetics'],
+    ],
+    fitNote: 'Each structured leather bag ships with a protective cotton dust bag.',
+  },
+};

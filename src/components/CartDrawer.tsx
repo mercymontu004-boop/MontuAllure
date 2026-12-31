@@ -238,7 +238,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         {/* Confirmed Order Receipt View */}
         {confirmedOrder ? (
           <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
-            <div className="bg-[#F3EDE2] dark:bg-[#1F1C18] p-5 border border-[#E5DCCB] dark:border-[#34302A]">
+            <div className="rounded-2xl bg-[#F3EDE2] dark:bg-[#1F1C18] p-5 border border-[#E5DCCB] dark:border-[#34302A]">
               <div className="flex items-center gap-2 text-[#445C3E] dark:text-[#9FC993] text-[13px] font-semibold">
                 <Check className="w-4 h-4" />
                 Order #{confirmedOrder.orderRef} Prepared
@@ -293,7 +293,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 href={buildWhatsAppUrl(confirmedOrder.whatsappMessage, siteContent.whatsappIntl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-4 text-[13px] font-semibold tracking-[0.06em] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-4 text-[13px] font-semibold tracking-[0.06em] transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
                 Send Order on WhatsApp ({siteContent.whatsappDisplay})
@@ -302,7 +302,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopySummary(confirmedOrder.whatsappMessage)}
-                className="w-full inline-flex items-center justify-center gap-2 border border-[#D9CFC0] dark:border-[#3A352D] hover:border-[#141311] dark:hover:border-[#DFCCA2] text-[#24211D] dark:text-[#EAE2D3] px-5 py-3 text-[13px] font-medium transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#D9CFC0] dark:border-[#3A352D] hover:border-[#141311] dark:hover:border-[#DFCCA2] text-[#24211D] dark:text-[#EAE2D3] px-5 py-3 text-[13px] font-medium transition-colors cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-4 h-4 text-[#445C3E] dark:text-[#9FC993]" />
@@ -354,7 +354,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
               {/* Free Lagos delivery progress note */}
               {hasLagosFreeEligibility && (
-                <div className="text-[12.5px] bg-[#F3EDE2] dark:bg-[#1F1C18] px-4 py-3 text-[#3F3A32] dark:text-[#CFC6B6] border border-[#E5DCCB] dark:border-[#34302A]">
+                <div className="rounded-xl text-[12.5px] bg-[#F3EDE2] dark:bg-[#1F1C18] px-4 py-3 text-[#3F3A32] dark:text-[#CFC6B6] border border-[#E5DCCB] dark:border-[#34302A]">
                   {amountToFreeLagos === 0 ? (
                     <span className="font-medium text-[#445C3E] dark:text-[#9FC993]">
                       Complimentary Lagos delivery unlocked on this order.
@@ -378,7 +378,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     key={`${entry.productId}-${entry.size}`}
                     className="py-4 first:pt-0 flex gap-4"
                   >
-                    <div className="w-[74px] h-[98px] shrink-0 overflow-hidden bg-[#F1EBE0] dark:bg-[#1E1B17]">
+                    <div className="w-[74px] h-[74px] rounded-xl shrink-0 overflow-hidden bg-[#F1EBE0] dark:bg-[#1E1B17]">
                       <ProductVisual product={entry.product} showArchiveLabel={false} />
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -402,7 +402,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="inline-flex items-center border border-[#D9CFC0] dark:border-[#3A352D]">
+                        <div className="inline-flex items-center rounded-xl overflow-hidden border border-[#D9CFC0] dark:border-[#3A352D]">
                           <button
                             type="button"
                             onClick={() => onUpdateQuantity(entry.productId, entry.size, -1)}
@@ -450,7 +450,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     id="checkout-zone"
                     value={customer.zoneId}
                     onChange={(e) => setCustomer((prev) => ({ ...prev, zoneId: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
+                    className="w-full rounded-xl px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
                   >
                     {zones.map((zone) => (
                       <option key={zone.id} value={zone.id}>
@@ -473,7 +473,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     placeholder="e.g. Chinedu Okafor"
                     value={customer.fullName}
                     onChange={(e) => setCustomer((prev) => ({ ...prev, fullName: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
+                    className="w-full rounded-xl px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
                   />
                 </div>
 
@@ -490,7 +490,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     placeholder="e.g. 0803 123 4567"
                     value={customer.phone}
                     onChange={(e) => setCustomer((prev) => ({ ...prev, phone: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
+                    className="w-full rounded-xl px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
                   />
                 </div>
 
@@ -510,7 +510,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={(e) =>
                         setCustomer((prev) => ({ ...prev, address: e.target.value }))
                       }
-                      className="w-full px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
+                      className="w-full rounded-xl px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
                     />
                   </div>
                 )}
@@ -528,7 +528,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     placeholder="Gift wrap, preferred delivery window, etc."
                     value={customer.note}
                     onChange={(e) => setCustomer((prev) => ({ ...prev, note: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
+                    className="w-full rounded-xl px-3.5 py-2.5 text-[13.5px] bg-[#FAF7F2] dark:bg-[#1F1C18] border border-[#D9CFC0] dark:border-[#3A352D] text-[#141311] dark:text-[#F5EFE4] placeholder:text-[#9A9184] dark:placeholder:text-[#7D7466] focus:outline-none focus:border-[#141311] dark:focus:border-[#C6A667]"
                   />
                 </div>
 
@@ -563,15 +563,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-3.5 text-[13px] font-semibold tracking-[0.06em] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-3.5 text-[13px] font-semibold tracking-[0.06em] transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
                 Complete Order on WhatsApp
               </button>
-              <p className="text-[11px] text-center text-[#686054] dark:text-[#A99F8F]">
-                Direct boutique confirmation via{' '}
-                <span className="tabular-nums">{siteContent.whatsappDisplay}</span>
-              </p>
+              <div className="space-y-1 text-[11px] text-center text-[#686054] dark:text-[#A99F8F]">
+                <p>
+                  {siteContent.paymentMethodsNote ||
+                    'Instant NGN Bank Transfer, POS on Lekki Pickup, or Lagos Pay-on-Delivery.'}
+                </p>
+                <p>
+                  48-hour size exchange · Concierge{' '}
+                  <span className="tabular-nums font-medium">{siteContent.whatsappDisplay}</span>
+                </p>
+              </div>
             </div>
           </form>
         )}

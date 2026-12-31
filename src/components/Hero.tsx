@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ siteContent, onExplore }) => {
             <button
               type="button"
               onClick={onExplore}
-              className="inline-flex items-center gap-2.5 bg-[#C6A667] hover:bg-[#D4B67B] text-[#141311] px-7 py-3.5 text-[13px] font-semibold tracking-[0.06em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-[#C6A667] hover:bg-[#D4B67B] text-[#141311] px-7 py-3.5 text-[13px] font-semibold tracking-[0.06em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
             >
               {siteContent.heroPrimaryCta}
               <ArrowRight className="w-4 h-4" />

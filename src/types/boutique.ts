@@ -99,6 +99,11 @@ export interface SiteContent {
   address: string;
   openingHours: string;
   footerAbout: string;
+  instagramHandle?: string;
+  tiktokHandle?: string;
+  googleMapsUrl?: string;
+  paymentMethodsNote?: string;
+  returnPolicySummary?: string;
   heroKicker: string;
   heroHeadline: string;
   heroSubtitle: string;
@@ -126,3 +131,10 @@ export type AdminTabId =
   | 'delivery'
   | 'contact'
   | 'orders';
+
+export type PageId =
+  | 'home'
+  | 'new-arrivals'
+  | 'shop'
+  | 'about'
+  | 'contact';

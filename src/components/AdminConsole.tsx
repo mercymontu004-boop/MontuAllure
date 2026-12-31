@@ -2100,6 +2100,74 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#191714] border dark:text-[#F5EFE4] dark:bg-[#1E1B17] border-[#D9CFC0] dark:border-[#3A352D]"
                       />
                     </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        Instagram Handle
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="@montuallure"
+                        value={contentDraft.instagramHandle || ''}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, instagramHandle: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:text-[#F5EFE4] dark:bg-[#1E1B17] border border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        TikTok Handle
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="@montuallure"
+                        value={contentDraft.tiktokHandle || ''}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, tiktokHandle: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:text-[#F5EFE4] dark:bg-[#1E1B17] border border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        Google Maps Directions URL
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://www.google.com/maps/search/?api=1&query=..."
+                        value={contentDraft.googleMapsUrl || ''}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, googleMapsUrl: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:text-[#F5EFE4] dark:bg-[#1E1B17] border border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        Accepted Payment Methods Note
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={contentDraft.paymentMethodsNote || ''}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, paymentMethodsNote: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:text-[#F5EFE4] dark:bg-[#1E1B17] border border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        Returns &amp; Size Exchange Policy Summary
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={contentDraft.returnPolicySummary || ''}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, returnPolicySummary: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:text-[#F5EFE4] dark:bg-[#1E1B17] border border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
                   </div>
 
                   <div className="pt-2">
