@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({
       data-admin-hint="Click to edit WhatsApp, email, address, hours & brand bio"
       className="bg-[#141311] dark:bg-[#0D0C0A] dark:border-t dark:border-[#2C2822] text-[#EDE6D8]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-16 sm:pt-20 pb-24 sm:pb-28">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand & Contact Column */}
           <div className="lg:col-span-4 space-y-5">

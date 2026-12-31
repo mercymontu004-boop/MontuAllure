@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-[#FAF7F2]/95 dark:bg-[#11100E]/95 backdrop-blur-md border-b border-[#E5DCCB] dark:border-[#2C2822] transition-colors"
+      className="relative md:sticky md:top-0 z-40 w-full bg-[#FAF7F2]/95 dark:bg-[#11100E]/95 backdrop-blur-md border-b border-[#E5DCCB] dark:border-[#2C2822] transition-colors"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 md:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
@@ -71,54 +71,19 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
         </div>
 
-        {/* Zone 2: 5 clean single-line text navigation links */}
-        <nav
-          aria-label="Primary navigation"
-          data-admin-ignore="true"
-          className="hidden md:flex items-center gap-7 text-[13px] font-medium tracking-[0.06em] text-[#3F3A32] dark:text-[#CFC6B6]"
-        >
-          <button
-            type="button"
-            onClick={() => handleNavClick('shop', 'all')}
-            className="hover:text-[#141311] dark:hover:text-[#FAF7F2] border-b border-transparent hover:border-[#C6A667] py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Shop
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('new-arrivals')}
-            className="hover:text-[#141311] dark:hover:text-[#FAF7F2] border-b border-transparent hover:border-[#C6A667] py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            New Arrivals
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('about')}
-            className="hover:text-[#141311] dark:hover:text-[#FAF7F2] border-b border-transparent hover:border-[#C6A667] py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('contact')}
-            className="hover:text-[#141311] dark:hover:text-[#FAF7F2] border-b border-transparent hover:border-[#C6A667] py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Contact
-          </button>
+        {/* Zone 2: Utility Controls (Admin + Theme Toggle) & Bag Primary Action */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0" data-admin-ignore="true">
           <button
             type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenAdmin();
             }}
-            className="hover:text-[#8A6A2E] dark:hover:text-[#DFCCA2] border-b border-transparent hover:border-[#8A6A2E] dark:hover:border-[#DFCCA2] py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden md:inline-flex items-center px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] text-[#686054] dark:text-[#CFC6B6] hover:text-[#8A6A2E] dark:hover:text-[#DFCCA2] border-b border-transparent hover:border-[#8A6A2E] dark:hover:border-[#DFCCA2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Admin
           </button>
-        </nav>
 
-        {/* Zone 3: Theme Toggle + Bag Primary Action */}
-        <div className="flex items-center gap-2 shrink-0" data-admin-ignore="true">
           <button
             type="button"
             onClick={onToggleTheme}

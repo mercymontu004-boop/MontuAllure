@@ -39,6 +39,7 @@ import { AdminConsole } from './components/AdminConsole';
 import { AdminCursorOverlay } from './components/AdminCursorOverlay';
 import { Footer } from './components/Footer';
 import { ProductVisual } from './components/ProductVisual';
+import { BottomNav } from './components/BottomNav';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'newest';
 
@@ -768,18 +769,24 @@ export default function App() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Order on WhatsApp at ${siteContent.whatsappDisplay}`}
-          className="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-[#141311] hover:bg-[#8A6A2E] text-[#DFCCA2] hover:text-[#FAF7F2] border border-[#C6A667]/60 shadow-lg inline-flex items-center justify-center transition-colors"
+          className="fixed bottom-20 right-4 md:bottom-5 md:right-6 z-30 w-12 h-12 rounded-full bg-[#141311] hover:bg-[#8A6A2E] text-[#DFCCA2] hover:text-[#FAF7F2] border border-[#C6A667]/60 shadow-lg inline-flex items-center justify-center transition-colors"
         >
           <MessageCircle className="w-5 h-5" />
         </a>
       )}
+
+      {/* Main Bottom Navigation Bar */}
+      <BottomNav
+        hidden={adminCursorActive || adminOpen || cartOpen || Boolean(selectedProduct)}
+        onSelectCategoryAndScroll={scrollToShopWithCategory}
+      />
 
       {/* Add-to-bag toast confirmation */}
       {toastText && !adminCursorActive && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#141311] text-[#FAF7F2] border border-[#C6A667]/50 px-5 py-3 shadow-xl flex items-center gap-3 text-[13px] max-w-[90vw]"
+          className="fixed bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#141311] text-[#FAF7F2] border border-[#C6A667]/50 px-5 py-3 shadow-xl flex items-center gap-3 text-[13px] max-w-[90vw]"
         >
           <Check className="w-4 h-4 text-[#DFCCA2] shrink-0" />
           <span className="truncate">{toastText}</span>
