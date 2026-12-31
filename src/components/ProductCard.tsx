@@ -18,9 +18,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       data-admin-section="products"
+      data-admin-focus="product"
       data-admin-product-id={product.id}
       data-admin-label={`${product.name} · ${formatNaira(product.priceNgn)}`}
-      data-admin-hint={`${CATEGORY_LABELS[product.category]} · ${product.inStock ? 'In Stock' : 'Sold Out'} · Click to edit`}
+      data-admin-hint={`${CATEGORY_LABELS[product.category]} · ${product.inStock ? 'In Stock' : 'Sold Out'} · Click to quick-edit`}
       className="group flex flex-col h-full"
     >
       {/* Uniform 3:4 boutique frame */}

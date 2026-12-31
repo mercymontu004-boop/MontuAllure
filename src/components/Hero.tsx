@@ -19,8 +19,9 @@ export const Hero: React.FC<HeroProps> = ({ siteContent, onExplore }) => {
     <section
       id="top"
       data-admin-section="sections"
+      data-admin-focus="hero"
       data-admin-label="Campaign Hero Banner"
-      data-admin-hint="Click to edit headline, kicker, subtitle, CTA & background photo"
+      data-admin-hint="Click to edit headline, kicker, subtitle, CTA & photo"
       className="relative w-full min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] flex items-end bg-[#141311] overflow-hidden"
     >
       {/* Background campaign photography */}

@@ -148,6 +148,9 @@ export default function App() {
   const [adminTab, setAdminTab] = useState<AdminTabId>('audit');
   const [adminProductId, setAdminProductId] = useState<string | undefined>(undefined);
   const [adminCursorActive, setAdminCursorActive] = useState(false);
+  const [cursorUndoStack, setCursorUndoStack] = useState<
+    Array<{ products: Product[]; siteContent: SiteContent }>
+  >([]);
 
   const [toastText, setToastText] = useState<string>('');
 
@@ -311,6 +314,32 @@ export default function App() {
     localStorage.removeItem(STORAGE_KEYS.SITE_CONTENT);
   };
 
+  const handleCursorSaveProducts = useCallback(
+    (next: Product[]) => {
+      setCursorUndoStack((prev) => [...prev.slice(-19), { products, siteContent }]);
+      setProducts(next);
+    },
+    [products, siteContent]
+  );
+
+  const handleCursorSaveSiteContent = useCallback(
+    (next: SiteContent) => {
+      setCursorUndoStack((prev) => [...prev.slice(-19), { products, siteContent }]);
+      setSiteContent(next);
+    },
+    [products, siteContent]
+  );
+
+  const handleCursorUndo = useCallback(() => {
+    setCursorUndoStack((prev) => {
+      if (prev.length === 0) return prev;
+      const snapshot = prev[prev.length - 1];
+      setProducts(snapshot.products);
+      setSiteContent(snapshot.siteContent);
+      return prev.slice(0, -1);
+    });
+  }, []);
+
   const scrollToShopWithCategory = (category: FilterCategoryId) => {
     setActiveCategory(category);
     const el = document.getElementById('shop');
@@ -404,6 +433,7 @@ export default function App() {
         <section id="new-arrivals" className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
           <div
             data-admin-section="sections"
+            data-admin-focus="featured-heading"
             data-admin-label="Signature Edit Heading"
             data-admin-hint="Click to edit featured section title & kicker"
             className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E5DCCB] dark:border-[#2E2A23]"
@@ -441,8 +471,9 @@ export default function App() {
           {spotlightPiece && (
             <div
               data-admin-section="sections"
+              data-admin-focus="spotlight"
               data-admin-label={`Seasonal Spotlight · ${spotlightPiece.name}`}
-              data-admin-hint="Click to change the spotlighted item or edit headings"
+              data-admin-hint="Click to swap the spotlighted piece or inspect it"
               className="mt-20 grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#F3EDE2] dark:bg-[#191714] border border-[#E5DCCB] dark:border-[#2E2A23]"
             >
               <div className="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[460px] overflow-hidden bg-[#EBE3D6] dark:bg-[#211E1A]">
@@ -504,6 +535,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div
               data-admin-section="sections"
+              data-admin-focus="shop-heading"
               data-admin-label="Complete Collection Heading"
               data-admin-hint="Click to edit catalogue title & kicker"
               className="flex flex-col md:flex-row md:items-end justify-between gap-4"
@@ -652,13 +684,16 @@ export default function App() {
         {/* 4. About Us & Craftsmanship */}
         <section
           id="about"
-          data-admin-section="about"
-          data-admin-label="About Us & Trust Metrics"
-          data-admin-hint="Click to edit boutique story and the 4 proof figures"
           className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-6">
+            <div
+              data-admin-section="about"
+              data-admin-focus="about-story"
+              data-admin-label="About Us Narrative"
+              data-admin-hint="Click to edit boutique heading and story paragraphs"
+              className="lg:col-span-6"
+            >
               <p className="text-[11.5px] uppercase tracking-[0.18em] text-[#8A6A2E] dark:text-[#DFCCA2] font-medium">
                 {siteContent.aboutKicker}
               </p>
@@ -689,7 +724,13 @@ export default function App() {
             </div>
 
             {/* Clean Hairline Key Figures Grid (adjacent claim-to-proof) */}
-            <div className="lg:col-span-6 grid grid-cols-2 border-t border-l border-[#E5DCCB] dark:border-[#2E2A23]">
+            <div
+              data-admin-section="about"
+              data-admin-focus="about-metrics"
+              data-admin-label="About Proof Figures"
+              data-admin-hint="Click to edit the 4 boutique highlight metrics"
+              className="lg:col-span-6 grid grid-cols-2 border-t border-l border-[#E5DCCB] dark:border-[#2E2A23]"
+            >
               {siteContent.aboutMetrics.slice(0, 4).map((metric, idx) => (
                 <div
                   key={idx}
@@ -755,10 +796,16 @@ export default function App() {
         </div>
       )}
 
-      {/* Live On-Page Admin Cursor Inspector */}
+      {/* Live On-Page Admin Cursor Inspector & Quick-Edit Panel */}
       <AdminCursorOverlay
         active={adminCursorActive}
         theme={theme}
+        products={products}
+        siteContent={siteContent}
+        canUndo={cursorUndoStack.length > 0}
+        onSaveProducts={handleCursorSaveProducts}
+        onSaveSiteContent={handleCursorSaveSiteContent}
+        onUndo={handleCursorUndo}
         onToggleTheme={toggleTheme}
         onExit={() => setAdminCursorActive(false)}
         onOpenConsole={(tab = 'audit', productId) => openAdminConsole(tab, productId)}

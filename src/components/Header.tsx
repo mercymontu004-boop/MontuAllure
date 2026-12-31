@@ -38,9 +38,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      data-admin-section="contact"
-      data-admin-label="Header & Brand Navigation"
-      data-admin-hint="Click to edit brand name & contact details"
       className="sticky top-0 z-40 w-full bg-[#FAF7F2]/95 dark:bg-[#11100E]/95 backdrop-blur-md border-b border-[#E5DCCB] dark:border-[#2C2822] transition-colors"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 md:gap-8">
@@ -48,6 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
+            data-admin-ignore="true"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-2 text-[#141311] dark:text-[#F5EFE4] hover:text-[#8A6A2E] dark:hover:text-[#DFCCA2] transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -58,6 +56,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           <a
             href="#top"
+            data-admin-section="contact"
+            data-admin-focus="brand"
+            data-admin-label="Brand Wordmark"
+            data-admin-hint="Click to edit boutique name, tagline & WhatsApp contact"
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
@@ -72,6 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Zone 2: 5 clean single-line text navigation links */}
         <nav
           aria-label="Primary navigation"
+          data-admin-ignore="true"
           className="hidden md:flex items-center gap-7 text-[13px] font-medium tracking-[0.06em] text-[#3F3A32] dark:text-[#CFC6B6]"
         >
           <button
@@ -115,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: Theme Toggle + Bag Primary Action */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0" data-admin-ignore="true">
           <button
             type="button"
             onClick={onToggleTheme}

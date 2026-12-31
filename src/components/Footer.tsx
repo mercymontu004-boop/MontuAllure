@@ -34,6 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
     <footer
       id="contact"
       data-admin-section="contact"
+      data-admin-focus="contact"
       data-admin-label="Contact & Footer Concierge"
       data-admin-hint="Click to edit WhatsApp, email, address, hours & brand bio"
       className="bg-[#141311] dark:bg-[#0D0C0A] dark:border-t dark:border-[#2C2822] text-[#EDE6D8]"
