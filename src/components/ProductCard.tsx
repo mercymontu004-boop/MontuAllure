@@ -46,6 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         <ProductVisual
           product={product}
+          showArchiveLabel={false}
           imageClassName={`${isApparel ? 'object-top' : 'object-center'} group-hover:scale-[1.03]`}
         />
 
@@ -81,19 +82,33 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </button>
         )}
 
-        {/* Quick-add affordance */}
+        {/* Quick-add affordance: compact corner + on mobile, hover bar on desktop */}
         {product.inStock && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onQuickAdd(product);
-            }}
-            className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-[#141311]/92 dark:bg-[#C6A667] hover:bg-[#141311] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] py-2 px-3 text-[11px] font-semibold tracking-[0.04em] inline-flex items-center justify-center gap-1 opacity-100 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-200 cursor-pointer whitespace-nowrap truncate"
-          >
-            <Plus className="w-3.5 h-3.5 text-[#DFCCA2] dark:text-[#141311] shrink-0" />
-            <span className="truncate">Add · {product.sizes[0]}</span>
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickAdd(product);
+              }}
+              aria-label={`Quick add ${product.name} (${product.sizes[0]}) to bag`}
+              className="md:hidden absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#141311]/92 dark:bg-[#C6A667] text-[#FAF7F2] dark:text-[#141311] inline-flex items-center justify-center shadow-md cursor-pointer"
+            >
+              <Plus className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickAdd(product);
+              }}
+              className="hidden md:inline-flex absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-[#141311]/92 dark:bg-[#C6A667] hover:bg-[#141311] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] py-2 px-3 text-[11px] font-semibold tracking-[0.04em] items-center justify-center gap-1 opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 cursor-pointer whitespace-nowrap truncate"
+            >
+              <Plus className="w-3.5 h-3.5 text-[#DFCCA2] dark:text-[#141311] shrink-0" />
+              <span className="truncate">Add · {product.sizes[0]}</span>
+            </button>
+          </>
         )}
       </div>
 

@@ -1,14 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
-  Crosshair,
   Heart,
   Search,
-  Settings2,
   Truck,
 } from 'lucide-react';
 import {
-  AdminTabId,
   FilterCategoryId,
   PageId,
   Product,
@@ -39,8 +36,6 @@ interface ShopPageProps {
   onChangeCategory: (category: FilterCategoryId) => void;
   onSelectProduct: (product: Product) => void;
   onQuickAdd: (product: Product) => void;
-  onOpenAdmin: (tab?: AdminTabId) => void;
-  onEnableCursor: () => void;
   onNavigate: (page: PageId) => void;
 }
 
@@ -55,8 +50,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   onChangeCategory,
   onSelectProduct,
   onQuickAdd,
-  onOpenAdmin,
-  onEnableCursor,
   onNavigate,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -126,25 +119,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           <h1 className="mt-1.5 font-serif text-[34px] sm:text-[44px] font-medium leading-[1.08] text-[#141311] dark:text-[#F5EFE4]">
             {siteContent.shopHeading}
           </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onEnableCursor}
-            className="inline-flex items-center gap-2 rounded-xl text-[12.5px] font-medium text-[#141311] dark:text-[#F5EFE4] hover:bg-[#141311] hover:text-[#FAF7F2] dark:hover:bg-[#C6A667] dark:hover:text-[#141311] border border-[#141311] dark:border-[#C6A667]/70 px-3.5 py-2 bg-[#FAF7F2] dark:bg-[#1E1B17] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Crosshair className="w-3.5 h-3.5 text-[#8A6A2E] dark:text-[#DFCCA2]" />
-            Admin Cursor
-          </button>
-          <button
-            type="button"
-            onClick={() => onOpenAdmin('products')}
-            className="inline-flex items-center gap-2 rounded-xl text-[12.5px] font-medium text-[#686054] dark:text-[#C8BFAF] hover:text-[#141311] dark:hover:text-[#FAF7F2] border border-[#D9CFC0] dark:border-[#34302A] hover:border-[#141311] dark:hover:border-[#C6A667] px-3.5 py-2 bg-[#FAF7F2] dark:bg-[#1E1B17] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Settings2 className="w-3.5 h-3.5 text-[#8A6A2E] dark:text-[#DFCCA2]" />
-            Manage Catalogue
-          </button>
         </div>
       </div>
 

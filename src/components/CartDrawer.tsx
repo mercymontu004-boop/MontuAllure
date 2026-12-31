@@ -31,9 +31,11 @@ interface CartDrawerProps {
   products: Product[];
   siteContent: SiteContent;
   onUpdateQuantity: (productId: string, size: string, delta: number) => void;
+  onChangeSize: (productId: string, oldSize: string, newSize: string) => void;
   onRemoveItem: (productId: string, size: string) => void;
   onClearCart: () => void;
   onOrderCreated: (order: ConfirmedOrder) => void;
+  onBrowseCollection?: () => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -43,9 +45,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   products,
   siteContent,
   onUpdateQuantity,
+  onChangeSize,
   onRemoveItem,
   onClearCart,
   onOrderCreated,
+  onBrowseCollection,
 }) => {
   const zones = siteContent.deliveryZones;
   const [customer, setCustomer] = useState<CustomerDetails>({
@@ -58,6 +62,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [formError, setFormError] = useState<string>('');
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrder | null>(null);
   const [copied, setCopied] = useState(false);
+  const [draftOrderRef, setDraftOrderRef] = useState<string>(() => generateOrderRef());
 
   useEffect(() => {
     if (!isOpen) return;
@@ -131,25 +136,28 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     return lines.join('\n');
   };
 
-  const handleCheckoutSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (detailedItems.length === 0) return;
+  const validateCustomerForm = (): boolean => {
+    if (detailedItems.length === 0) return false;
 
     if (!customer.fullName.trim()) {
       setFormError('Please enter your full name.');
-      return;
+      return false;
     }
     if (!customer.phone.trim() || customer.phone.trim().length < 7) {
       setFormError('Please enter a valid Nigerian phone number.');
-      return;
+      return false;
     }
     if (selectedZone?.id !== 'pickup' && !customer.address.trim()) {
       setFormError('Please provide your delivery street address.');
-      return;
+      return false;
     }
 
     setFormError('');
-    const orderRef = generateOrderRef();
+    return true;
+  };
+
+  const commitOrderSnapshot = () => {
+    const orderRef = draftOrderRef;
     const message = buildOrderMessage(orderRef);
     const snapshot: ConfirmedOrder = {
       orderRef,
@@ -176,7 +184,24 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     onOrderCreated(snapshot);
     setConfirmedOrder(snapshot);
     onClearCart();
+    setDraftOrderRef(generateOrderRef());
   };
+
+  const handleCheckoutSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateCustomerForm()) return;
+    commitOrderSnapshot();
+  };
+
+  const isCheckoutReady =
+    detailedItems.length > 0 &&
+    customer.fullName.trim().length > 0 &&
+    customer.phone.trim().length >= 7 &&
+    (selectedZone?.id === 'pickup' || customer.address.trim().length > 0);
+
+  const liveWhatsAppUrl = isCheckoutReady
+    ? buildWhatsAppUrl(buildOrderMessage(draftOrderRef), siteContent.whatsappIntl)
+    : '#';
 
   const handleCopySummary = async (text: string) => {
     try {
@@ -228,7 +253,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               setConfirmedOrder(null);
               onClose();
             }}
-            className="inline-flex items-center justify-center w-10 h-10 text-[#141311] dark:text-[#F5EFE4] hover:bg-[#F3EDE2] dark:hover:bg-[#24201B] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-xl text-[#141311] dark:text-[#F5EFE4] hover:bg-[#F3EDE2] dark:hover:bg-[#24201B] transition-colors cursor-pointer"
             aria-label="Close shopping bag"
           >
             <X className="w-5 h-5" />
@@ -296,7 +321,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-4 text-[13px] font-semibold tracking-[0.06em] transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
-                Send Order on WhatsApp ({siteContent.whatsappDisplay})
+                Open WhatsApp ({siteContent.whatsappDisplay})
               </a>
 
               <button
@@ -342,8 +367,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </p>
             <button
               type="button"
-              onClick={onClose}
-              className="mt-6 bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-3 text-[12.5px] font-semibold tracking-[0.08em] cursor-pointer transition-colors"
+              onClick={() => {
+                onClose();
+                onBrowseCollection?.();
+              }}
+              className="mt-6 rounded-xl bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-3 text-[12.5px] font-semibold tracking-[0.08em] cursor-pointer transition-colors"
             >
               Browse Collection
             </button>
@@ -387,9 +415,28 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           <h3 className="text-[14px] font-semibold text-[#141311] dark:text-[#F5EFE4] leading-snug truncate">
                             {entry.product.name}
                           </h3>
-                          <p className="mt-0.5 text-[12px] text-[#686054] dark:text-[#A99F8F]">
-                            Size {entry.size} · {entry.product.colorName}
-                          </p>
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#686054] dark:text-[#A99F8F]">
+                            {entry.product.sizes.length > 1 ? (
+                              <select
+                                value={entry.size}
+                                onChange={(e) =>
+                                  onChangeSize(entry.productId, entry.size, e.target.value)
+                                }
+                                aria-label={`Change size for ${entry.product.name}`}
+                                className="rounded-lg bg-[#F3EDE2] dark:bg-[#211E1A] border border-[#D9CFC0] dark:border-[#34302A] px-2 py-0.5 text-[11.5px] font-medium text-[#141311] dark:text-[#F5EFE4] focus:outline-none focus:border-[#8A6A2E] dark:focus:border-[#C6A667] cursor-pointer"
+                              >
+                                {entry.product.sizes.map((sizeOpt) => (
+                                  <option key={sizeOpt} value={sizeOpt}>
+                                    Size {sizeOpt}
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <span>Size {entry.size}</span>
+                            )}
+                            <span aria-hidden="true">·</span>
+                            <span className="truncate">{entry.product.colorName}</span>
+                          </div>
                         </div>
                         <button
                           type="button"
@@ -561,13 +608,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              <button
-                type="submit"
+              <a
+                href={liveWhatsAppUrl}
+                target={isCheckoutReady ? '_blank' : undefined}
+                rel={isCheckoutReady ? 'noopener noreferrer' : undefined}
+                onClick={(e) => {
+                  if (!validateCustomerForm()) {
+                    e.preventDefault();
+                    return;
+                  }
+                  commitOrderSnapshot();
+                }}
                 className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#141311] dark:bg-[#C6A667] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] text-[#FAF7F2] dark:text-[#141311] px-6 py-3.5 text-[13px] font-semibold tracking-[0.06em] transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
-                Complete Order on WhatsApp
-              </button>
+                Send Order on WhatsApp
+              </a>
               <div className="space-y-1 text-[11px] text-center text-[#686054] dark:text-[#A99F8F]">
                 <p>
                   {siteContent.paymentMethodsNote ||

@@ -11,7 +11,6 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onOpenCart: () => void;
   onOpenSaved: () => void;
-  onOpenAdmin: () => void;
   onNavigate: (page: PageId, category?: FilterCategoryId) => void;
 }
 
@@ -23,7 +22,6 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme,
   onOpenCart,
   onOpenSaved,
-  onOpenAdmin,
   onNavigate,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,18 +65,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
 
-        {/* Zone 2: Quiet Utility Controls (Admin, Saved, Theme Toggle) & Bag CTA */}
+        {/* Zone 2: Quiet Shopper Controls (Saved, Theme Toggle) & Bag CTA */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0" data-admin-ignore="true">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAdmin();
-            }}
-            className="hidden md:inline-flex items-center px-3 py-1.5 text-[12.5px] font-medium tracking-[0.06em] text-[#686054] dark:text-[#CFC6B6] hover:text-[#8A6A2E] dark:hover:text-[#DFCCA2] border-b border-transparent hover:border-[#8A6A2E] dark:hover:border-[#DFCCA2] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Admin
-          </button>
 
           <button
             type="button"
@@ -154,16 +142,6 @@ export const Header: React.FC<HeaderProps> = ({
               className="text-left py-2.5 text-[14px] text-[#3F3A32] dark:text-[#CFC6B6] border-b border-[#EDE6DA] dark:border-[#2C2822]"
             >
               Bags &amp; Handbags
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAdmin();
-              }}
-              className="text-left py-2.5 text-[14px] font-medium text-[#8A6A2E] dark:text-[#DFCCA2] border-b border-[#EDE6DA] dark:border-[#2C2822]"
-            >
-              Boutique Admin Console
             </button>
             <a
               href={buildWhatsAppUrl(

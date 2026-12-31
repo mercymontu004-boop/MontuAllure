@@ -178,10 +178,12 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
         }}
       />
 
-      <div className="relative z-10 flex items-center justify-between text-[10px] tracking-[0.12em] uppercase">
-        <span className={`${subTextTone} truncate`}>{CATEGORY_LABELS[product.category]}</span>
-        <span className={`${subTextTone} tabular-nums shrink-0`}>{product.sku}</span>
-      </div>
+      {showArchiveLabel && (
+        <div className="relative z-10 flex items-center justify-between text-[10px] tracking-[0.12em] uppercase">
+          <span className={`${subTextTone} truncate`}>{CATEGORY_LABELS[product.category]}</span>
+          <span className={`${subTextTone} tabular-nums shrink-0`}>{product.sku}</span>
+        </div>
+      )}
 
       <div
         className="relative z-10 flex flex-col items-center justify-center my-auto transition-transform duration-500 ease-out"
@@ -195,19 +197,21 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
         )}
       </div>
 
-      <div className="relative z-10 flex items-center justify-between text-[11px]">
-        <span className={`flex items-center gap-1.5 ${subTextTone} truncate`}>
-          <span
-            className="inline-block w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
-            style={{ backgroundColor: product.colorHex }}
-            aria-hidden="true"
-          />
-          Atelier
-        </span>
-        <span className={`${subTextTone} shrink-0`} style={{ borderColor: bgTone }}>
-          Ready
-        </span>
-      </div>
+      {showArchiveLabel && (
+        <div className="relative z-10 flex items-center justify-between text-[11px]">
+          <span className={`flex items-center gap-1.5 ${subTextTone} truncate`}>
+            <span
+              className="inline-block w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+              style={{ backgroundColor: product.colorHex }}
+              aria-hidden="true"
+            />
+            Atelier
+          </span>
+          <span className={`${subTextTone} shrink-0`} style={{ borderColor: bgTone }}>
+            Ready
+          </span>
+        </div>
+      )}
     </div>
   );
 };

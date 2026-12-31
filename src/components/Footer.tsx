@@ -7,12 +7,14 @@ interface FooterProps {
   siteContent: SiteContent;
   onNavigate: (page: PageId, category?: FilterCategoryId) => void;
   onOpenAdmin: () => void;
+  onEnableCursor?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   siteContent,
   onNavigate,
   onOpenAdmin,
+  onEnableCursor,
 }) => {
   return (
     <footer
@@ -101,6 +103,17 @@ export const Footer: React.FC<FooterProps> = ({
                   Admin
                 </button>
               </li>
+              {onEnableCursor && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onEnableCursor}
+                    className="text-[#9E9587] hover:text-[#DFCCA2] transition-colors cursor-pointer"
+                  >
+                    Visual Edit
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 

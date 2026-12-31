@@ -409,6 +409,27 @@ export default function App() {
     );
   };
 
+  const handleChangeCartSize = (productId: string, oldSize: string, newSize: string) => {
+    if (oldSize === newSize) return;
+    setCart((prev) => {
+      const target = prev.find((item) => item.productId === productId && item.size === oldSize);
+      if (!target) return prev;
+      const existingNew = prev.find((item) => item.productId === productId && item.size === newSize);
+      if (existingNew) {
+        return prev
+          .map((item) =>
+            item.productId === productId && item.size === newSize
+              ? { ...item, quantity: item.quantity + target.quantity }
+              : item
+          )
+          .filter((item) => !(item.productId === productId && item.size === oldSize));
+      }
+      return prev.map((item) =>
+        item.productId === productId && item.size === oldSize ? { ...item, size: newSize } : item
+      );
+    });
+  };
+
   const handleRemoveItem = (productId: string, size: string) => {
     setCart((prev) =>
       prev.filter((item) => !(item.productId === productId && item.size === size))
@@ -484,7 +505,6 @@ export default function App() {
         onToggleTheme={toggleTheme}
         onOpenCart={() => setCartOpen(true)}
         onOpenSaved={handleOpenSaved}
-        onOpenAdmin={() => openAdminConsole('audit')}
         onNavigate={navigateToPage}
       />
 
@@ -525,8 +545,6 @@ export default function App() {
             onChangeCategory={handleShopCategoryChange}
             onSelectProduct={setSelectedProduct}
             onQuickAdd={handleQuickAdd}
-            onOpenAdmin={openAdminConsole}
-            onEnableCursor={() => enableAdminCursor()}
             onNavigate={navigateToPage}
           />
         )}
@@ -550,6 +568,7 @@ export default function App() {
         siteContent={siteContent}
         onNavigate={navigateToPage}
         onOpenAdmin={() => openAdminConsole('audit')}
+        onEnableCursor={() => enableAdminCursor()}
       />
 
       {/* Main Bottom Navigation Bar */}
@@ -621,9 +640,11 @@ export default function App() {
         products={products}
         siteContent={siteContent}
         onUpdateQuantity={handleUpdateQuantity}
+        onChangeSize={handleChangeCartSize}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
         onOrderCreated={handleOrderCreated}
+        onBrowseCollection={() => navigateToPage('shop', 'all')}
       />
 
       <AdminConsole
