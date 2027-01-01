@@ -1,0 +1,400 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury fashion piece displayed in the MONTU ALLURE boutique catalogue.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique product identifier matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display title of the piece."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["mens-shoes", "mens-clothing", "womens-clothing", "bags"],
+          "description": "Boutique department."
+        },
+        "priceNgn": {
+          "type": "number",
+          "description": "Price in Nigerian Naira (0 to 50,000,000)."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Editorial description of the piece."
+        },
+        "craftsmanshipNote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Materials and tailoring notes."
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available sizes (up to 20 entries)."
+        },
+        "colorName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Readable colorway label."
+        },
+        "colorHex": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{3,8}$",
+          "description": "Hex color swatch."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 260000,
+          "description": "Optional image URL, local asset path, or compressed JPEG data URL."
+        },
+        "galleryUrls": {
+          "type": "array",
+          "description": "Optional gallery image URLs (up to 5 entries)."
+        },
+        "occasions": {
+          "type": "array",
+          "description": "Optional occasion tags (up to 6 entries)."
+        },
+        "dispatchNote": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional shipping lead-time note."
+        },
+        "silhouette": {
+          "type": "string",
+          "enum": ["loafer", "monkstrap", "senator", "agbada", "blazer", "gown", "blouse", "tote", "clutch", "handbag"],
+          "description": "Illustration silhouette fallback."
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Whether the piece appears in New Arrivals."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether the piece appears in the Signature Edit."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Current stock availability."
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Boutique stock-keeping unit code."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "priceNgn",
+        "description",
+        "craftsmanshipNote",
+        "sizes",
+        "colorName",
+        "colorHex",
+        "silhouette",
+        "isNewArrival",
+        "isFeatured",
+        "inStock",
+        "sku",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Storefront branding, public contact details, delivery zones, metrics, and curated reviews.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsappDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "whatsappIntl": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[0-9]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "openingHours": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "footerAbout": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "paymentMethodsNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "returnPolicySummary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "heroKicker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "heroHeadline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "heroPrimaryCta": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "maxLength": 260000
+        },
+        "featuredKicker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "featuredHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "spotlightProductId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "shopKicker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shopHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aboutKicker": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "aboutHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aboutParagraph1": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "aboutParagraph2": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "aboutMetrics": {
+          "type": "array",
+          "description": "Up to 6 highlight metrics."
+        },
+        "freeLagosThresholdNgn": {
+          "type": "number"
+        },
+        "deliveryZones": {
+          "type": "array",
+          "description": "Up to 12 delivery zones."
+        },
+        "cacNumber": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "exchangePolicySummary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "reviews": {
+          "type": "array",
+          "description": "Up to 30 curated customer reviews."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "whatsappDisplay",
+        "whatsappIntl",
+        "email",
+        "address",
+        "openingHours",
+        "footerAbout",
+        "heroKicker",
+        "heroHeadline",
+        "heroSubtitle",
+        "heroPrimaryCta",
+        "heroImageUrl",
+        "featuredKicker",
+        "featuredHeading",
+        "spotlightProductId",
+        "shopKicker",
+        "shopHeading",
+        "aboutKicker",
+        "aboutHeading",
+        "aboutParagraph1",
+        "aboutParagraph2",
+        "aboutMetrics",
+        "freeLagosThresholdNgn",
+        "deliveryZones",
+        "cacNumber",
+        "instagramHandle",
+        "exchangePolicySummary",
+        "reviews",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order submitted from the boutique shopping bag (contains PII; readable only by admins).",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAtDisplay": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items (1 to 30 items)."
+        },
+        "subtotalNgn": {
+          "type": "number"
+        },
+        "deliveryFeeNgn": {
+          "type": "number"
+        },
+        "totalNgn": {
+          "type": "number"
+        },
+        "zoneLabel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "customer": {
+          "type": "object",
+          "description": "Customer contact and delivery address (PII)."
+        },
+        "whatsappMessage": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "orderRef",
+        "createdAtDisplay",
+        "createdAt",
+        "updatedAt",
+        "status",
+        "items",
+        "subtotalNgn",
+        "deliveryFeeNgn",
+        "totalNgn",
+        "zoneLabel",
+        "customer",
+        "whatsappMessage"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted owner/admin registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Public boutique product catalogue synced across devices; admin-only writes."
+    },
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "SiteConfig" },
+      "description": "Public storefront copy, brand settings, delivery zones, and reviews; admin-only writes."
+    },
+    "/orders/{orderRef}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer order submissions containing PII; validated public create (pending only), admin-only read/update/delete."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "AdminMember" },
+      "description": "Admin UID allowlist for RBAC; locked against client writes."
+    }
+  }
+}

@@ -1,0 +1,244 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && (
+          request.auth.token.email == 'mercymontu25@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data, docId) {
+      let requiredKeys = [
+        'id', 'name', 'category', 'priceNgn', 'description',
+        'craftsmanshipNote', 'sizes', 'colorName', 'colorHex',
+        'silhouette', 'isNewArrival', 'isFeatured', 'inStock',
+        'sku', 'updatedAt'
+      ];
+      let allowedKeys = [
+        'id', 'name', 'category', 'priceNgn', 'description',
+        'craftsmanshipNote', 'sizes', 'colorName', 'colorHex',
+        'imageUrl', 'galleryUrls', 'occasions', 'dispatchNote',
+        'silhouette', 'isNewArrival', 'isFeatured', 'inStock',
+        'sku', 'updatedAt'
+      ];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.id is string && data.id == docId && isValidId(data.id)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.category is string && data.category in ['mens-shoes', 'mens-clothing', 'womens-clothing', 'bags']
+        && data.priceNgn is number && data.priceNgn >= 0 && data.priceNgn <= 50000000
+        && data.description is string && data.description.size() <= 1500
+        && data.craftsmanshipNote is string && data.craftsmanshipNote.size() <= 400
+        && data.sizes is list && data.sizes.size() <= 20
+        && (data.sizes.size() == 0 || data.sizes[0] is string)
+        && data.colorName is string && data.colorName.size() <= 80
+        && data.colorHex is string && data.colorHex.size() >= 4 && data.colorHex.size() <= 9
+        && data.colorHex.matches('^#[0-9a-fA-F]{3,8}$')
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 260000))
+        && (!('galleryUrls' in data) || (data.galleryUrls is list && data.galleryUrls.size() <= 5 && (data.galleryUrls.size() == 0 || data.galleryUrls[0] is string)))
+        && (!('occasions' in data) || (data.occasions is list && data.occasions.size() <= 6 && (data.occasions.size() == 0 || data.occasions[0] is string)))
+        && (!('dispatchNote' in data) || (data.dispatchNote is string && data.dispatchNote.size() <= 200))
+        && data.silhouette is string && data.silhouette in ['loafer', 'monkstrap', 'senator', 'agbada', 'blazer', 'gown', 'blouse', 'tote', 'clutch', 'handbag']
+        && data.isNewArrival is bool
+        && data.isFeatured is bool
+        && data.inStock is bool
+        && data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 64
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteConfig(data) {
+      let requiredKeys = [
+        'brandName', 'tagline', 'whatsappDisplay', 'whatsappIntl',
+        'email', 'address', 'openingHours', 'footerAbout',
+        'heroKicker', 'heroHeadline', 'heroSubtitle', 'heroPrimaryCta',
+        'heroImageUrl', 'featuredKicker', 'featuredHeading', 'spotlightProductId',
+        'shopKicker', 'shopHeading', 'aboutKicker', 'aboutHeading',
+        'aboutParagraph1', 'aboutParagraph2', 'aboutMetrics',
+        'freeLagosThresholdNgn', 'deliveryZones', 'cacNumber',
+        'instagramHandle', 'exchangePolicySummary', 'reviews', 'updatedAt'
+      ];
+      let allowedKeys = [
+        'brandName', 'tagline', 'whatsappDisplay', 'whatsappIntl',
+        'email', 'address', 'openingHours', 'footerAbout',
+        'tiktokHandle', 'googleMapsUrl', 'paymentMethodsNote', 'returnPolicySummary',
+        'heroKicker', 'heroHeadline', 'heroSubtitle', 'heroPrimaryCta',
+        'heroImageUrl', 'featuredKicker', 'featuredHeading', 'spotlightProductId',
+        'shopKicker', 'shopHeading', 'aboutKicker', 'aboutHeading',
+        'aboutParagraph1', 'aboutParagraph2', 'aboutMetrics',
+        'freeLagosThresholdNgn', 'deliveryZones', 'cacNumber',
+        'instagramHandle', 'exchangePolicySummary', 'reviews', 'updatedAt'
+      ];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
+        && data.tagline is string && data.tagline.size() <= 160
+        && data.whatsappDisplay is string && data.whatsappDisplay.size() <= 40
+        && data.whatsappIntl is string && data.whatsappIntl.size() <= 24 && data.whatsappIntl.matches('^[0-9]+$')
+        && data.email is string && data.email.size() <= 120
+        && data.address is string && data.address.size() <= 240
+        && data.openingHours is string && data.openingHours.size() <= 200
+        && data.footerAbout is string && data.footerAbout.size() <= 800
+        && (!('tiktokHandle' in data) || (data.tiktokHandle is string && data.tiktokHandle.size() <= 80))
+        && (!('googleMapsUrl' in data) || (data.googleMapsUrl is string && data.googleMapsUrl.size() <= 500))
+        && (!('paymentMethodsNote' in data) || (data.paymentMethodsNote is string && data.paymentMethodsNote.size() <= 400))
+        && (!('returnPolicySummary' in data) || (data.returnPolicySummary is string && data.returnPolicySummary.size() <= 800))
+        && data.heroKicker is string && data.heroKicker.size() <= 120
+        && data.heroHeadline is string && data.heroHeadline.size() <= 160
+        && data.heroSubtitle is string && data.heroSubtitle.size() <= 500
+        && data.heroPrimaryCta is string && data.heroPrimaryCta.size() <= 80
+        && data.heroImageUrl is string && data.heroImageUrl.size() <= 260000
+        && data.featuredKicker is string && data.featuredKicker.size() <= 120
+        && data.featuredHeading is string && data.featuredHeading.size() <= 160
+        && data.spotlightProductId is string && data.spotlightProductId.size() <= 128
+        && data.shopKicker is string && data.shopKicker.size() <= 120
+        && data.shopHeading is string && data.shopHeading.size() <= 160
+        && data.aboutKicker is string && data.aboutKicker.size() <= 120
+        && data.aboutHeading is string && data.aboutHeading.size() <= 160
+        && data.aboutParagraph1 is string && data.aboutParagraph1.size() <= 1200
+        && data.aboutParagraph2 is string && data.aboutParagraph2.size() <= 1200
+        && data.aboutMetrics is list && data.aboutMetrics.size() <= 6
+        && (data.aboutMetrics.size() == 0 || data.aboutMetrics[0] is map)
+        && data.freeLagosThresholdNgn is number && data.freeLagosThresholdNgn >= 0 && data.freeLagosThresholdNgn <= 50000000
+        && data.deliveryZones is list && data.deliveryZones.size() <= 12
+        && (data.deliveryZones.size() == 0 || data.deliveryZones[0] is map)
+        && data.cacNumber is string && data.cacNumber.size() <= 60
+        && data.instagramHandle is string && data.instagramHandle.size() <= 80
+        && data.exchangePolicySummary is string && data.exchangePolicySummary.size() <= 800
+        && data.reviews is list && data.reviews.size() <= 30
+        && (data.reviews.size() == 0 || data.reviews[0] is map)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(customer) {
+      let requiredCustomerKeys = ['fullName', 'phone', 'address', 'note', 'zoneId'];
+      return customer is map
+        && customer.keys().hasAll(requiredCustomerKeys)
+        && customer.keys().hasOnly(requiredCustomerKeys)
+        && customer.fullName is string && customer.fullName.size() >= 1 && customer.fullName.size() <= 120
+        && customer.phone is string && customer.phone.size() >= 7 && customer.phone.size() <= 32
+        && customer.address is string && customer.address.size() <= 300
+        && customer.note is string && customer.note.size() <= 500
+        && customer.zoneId is string && customer.zoneId.size() >= 1 && customer.zoneId.size() <= 64;
+    }
+
+    function isValidOrder(data, docId) {
+      let requiredKeys = [
+        'orderRef', 'createdAtDisplay', 'createdAt', 'updatedAt',
+        'status', 'items', 'subtotalNgn', 'deliveryFeeNgn',
+        'totalNgn', 'zoneLabel', 'customer', 'whatsappMessage'
+      ];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(requiredKeys)
+        && data.orderRef is string && data.orderRef == docId && isValidId(data.orderRef)
+        && data.createdAtDisplay is string && data.createdAtDisplay.size() >= 1 && data.createdAtDisplay.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.status is string && data.status in ['pending', 'confirmed', 'dispatched', 'delivered', 'cancelled']
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 30 && data.items[0] is map
+        && data.subtotalNgn is number && data.subtotalNgn >= 0 && data.subtotalNgn <= 100000000
+        && data.deliveryFeeNgn is number && data.deliveryFeeNgn >= 0 && data.deliveryFeeNgn <= 5000000
+        && data.totalNgn is number && data.totalNgn >= 0 && data.totalNgn <= 105000000
+        && data.totalNgn == data.subtotalNgn + data.deliveryFeeNgn
+        && data.zoneLabel is string && data.zoneLabel.size() >= 1 && data.zoneLabel.size() <= 200
+        && isValidCustomer(data.customer)
+        && data.whatsappMessage is string && data.whatsappMessage.size() <= 4000;
+    }
+
+    // --- Collection: /products (Public catalogue, Admin writes) ---
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(productId)
+        && isValidProduct(incoming(), productId)
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(productId)
+        && isValidProduct(incoming(), productId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isSignedIn() && isValidId(productId) && isAdmin();
+    }
+
+    // --- Collection: /siteConfig (Public storefront settings, Admin writes) ---
+    match /siteConfig/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && docId == 'main'
+        && isValidSiteConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && docId == 'main'
+        && isValidSiteConfig(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isSignedIn() && docId == 'main' && isAdmin();
+    }
+
+    // --- Collection: /orders (PII protected; validated pending create, Admin-only read/manage) ---
+    match /orders/{orderRef} {
+      allow get: if isSignedIn() && isValidId(orderRef) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isValidId(orderRef)
+        && isValidOrder(incoming(), orderRef)
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(orderRef)
+        && isValidOrder(incoming(), orderRef)
+        && incoming().orderRef == existing().orderRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdAtDisplay == existing().createdAtDisplay
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isSignedIn() && isValidId(orderRef) && isAdmin();
+    }
+
+    // --- Collection: /admins (RBAC Allowlist; locked against client writes) ---
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isSignedIn() && isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

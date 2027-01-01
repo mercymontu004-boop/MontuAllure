@@ -1338,7 +1338,7 @@ export const AdminCursorOverlay: React.FC<AdminCursorOverlayProps> = ({
                       onChange={(e) =>
                         setSiteDraft({ ...siteDraft, whatsappIntl: e.target.value })
                       }
-                      placeholder="2349029175250"
+                      placeholder="2349029165250"
                       className={`${INPUT_CLASS} tabular-nums`}
                     />
                   </div>

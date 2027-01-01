@@ -4,6 +4,8 @@ import {
   Check,
   CheckCircle2,
   ClipboardList,
+  Cloud,
+  CloudOff,
   Copy,
   Crosshair,
   Download,
@@ -63,6 +65,14 @@ interface AdminConsoleProps {
   onUpdateOrderStatus: (orderRef: string, status: OrderStatus) => void;
   onDeleteOrder: (orderRef: string) => void;
   onClearOrders: () => void;
+  cloudUserEmail: string | null;
+  cloudIsAdmin: boolean;
+  cloudSyncing: boolean;
+  cloudHasData: boolean;
+  cloudError: string;
+  onConnectCloud: () => void;
+  onDisconnectCloud: () => void;
+  onPushBoutiqueToCloud: () => void;
 }
 
 const SILHOUETTE_BY_CATEGORY: Record<CategoryId, AtelierSilhouette[]> = {
@@ -146,6 +156,14 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   onUpdateOrderStatus,
   onDeleteOrder,
   onClearOrders,
+  cloudUserEmail,
+  cloudIsAdmin,
+  cloudSyncing,
+  cloudHasData,
+  cloudError,
+  onConnectCloud,
+  onDisconnectCloud,
+  onPushBoutiqueToCloud,
 }) => {
   const [activeTab, setActiveTab] = useState<AdminTabId>(initialTab);
   const [statusMessage, setStatusMessage] = useState<string>('');
@@ -329,7 +347,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
         name: 'Delivery Zones & Pricing',
         domId: 'shop',
         tab: 'delivery',
-        summary: `${siteContent.deliveryZones.length} zones · Free Lagos from ${formatNaira(siteContent.freeLagosThresholdNgn)}`,
+        summary: `${siteContent.deliveryZones.length} zones · Free PH from ${formatNaira(siteContent.freeLagosThresholdNgn)}`,
         status: siteContent.deliveryZones.length > 0 ? 'Complete' : 'Review',
       },
       {
@@ -612,7 +630,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   const handleSaveContent = (sectionLabel: string) => {
     onSaveSiteContent({
       ...contentDraft,
-      whatsappIntl: contentDraft.whatsappIntl.replace(/\D/g, '') || '2349029175250',
+      whatsappIntl: contentDraft.whatsappIntl.replace(/\D/g, '') || '2349029165250',
     });
     flashStatus(`${sectionLabel} updated across the live storefront.`);
   };
@@ -738,6 +756,71 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
             >
               <X className="w-5 h-5" />
             </button>
+          </div>
+        </div>
+
+        {/* Cloud Sync Bar (Owner Only — inside Admin Console) */}
+        <div className="px-4 sm:px-6 py-2.5 border-b border-[#E5DCCB] dark:border-[#2C2822] bg-[#F3EDE2] dark:bg-[#13110E] flex flex-wrap items-center justify-between gap-2.5 text-[12px] shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            {cloudIsAdmin ? (
+              <Cloud className="w-4 h-4 text-[#7A5B20] dark:text-[#E8CFA0] shrink-0" />
+            ) : (
+              <CloudOff className="w-4 h-4 text-[#8A7F6E] shrink-0" />
+            )}
+            <span className="text-[#24211D] dark:text-[#EDE6D8] truncate">
+              {cloudIsAdmin ? (
+                <>
+                  <strong>Cloud sync active</strong> ({cloudUserEmail}) — updates publish live to all customers.
+                </>
+              ) : cloudUserEmail ? (
+                <>
+                  Signed in as <strong>{cloudUserEmail}</strong> — use your owner Google account to publish cloud updates.
+                </>
+              ) : (
+                <>
+                  Connect your owner Google account to save products, prices, and orders to the cloud across all phones.
+                </>
+              )}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {cloudError && (
+              <span className="text-[#9E2A2B] dark:text-[#F28482] font-medium">
+                {cloudError}
+              </span>
+            )}
+            {cloudIsAdmin ? (
+              <>
+                <button
+                  type="button"
+                  disabled={cloudSyncing}
+                  onClick={onPushBoutiqueToCloud}
+                  className="px-3 py-1.5 bg-[#1C1A17] hover:bg-[#312C25] dark:bg-[#CFAF70] dark:hover:bg-[#DFC186] text-[#FAF7F2] dark:text-[#0E0C0A] text-[11.5px] font-semibold cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                >
+                  {cloudSyncing
+                    ? 'Syncing...'
+                    : cloudHasData
+                      ? 'Push Full Backup to Cloud'
+                      : 'Upload Store to Cloud'}
+                </button>
+                <button
+                  type="button"
+                  onClick={onDisconnectCloud}
+                  className="px-3 py-1.5 border border-[#C9BEA9] dark:border-[#3E3931] text-[#5A5247] dark:text-[#BCAE95] hover:border-[#1C1A17] dark:hover:border-[#CFAF70] text-[11.5px] font-medium cursor-pointer whitespace-nowrap"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                disabled={cloudSyncing}
+                onClick={onConnectCloud}
+                className="px-3 py-1.5 bg-[#1C1A17] hover:bg-[#312C25] dark:bg-[#CFAF70] dark:hover:bg-[#DFC186] text-[#FAF7F2] dark:text-[#0E0C0A] text-[11.5px] font-semibold cursor-pointer disabled:opacity-60 whitespace-nowrap"
+              >
+                {cloudSyncing ? 'Connecting...' : 'Connect Google Cloud'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -1217,7 +1300,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                               onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 if (!file) return;
-                                compressImageToDataUrl(file, 760, (url) => {
+                                compressImageToDataUrl(file, 640, (url) => {
                                   setProductDraft((prev) =>
                                     prev ? { ...prev, imageUrl: url } : prev
                                   );
@@ -1834,7 +1917,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         Delivery Zones &amp; Fees
                       </h2>
                       <p className="mt-2 text-[13.5px] text-[#686054] dark:text-[#A99F8F]">
-                        Configure Nigerian shipping estimates, courier fees in Naira, and free Lagos delivery rules.
+                        Configure Nigerian shipping estimates, courier fees in Naira, and free Port Harcourt delivery rules.
                       </p>
                     </div>
                     <button
@@ -1850,7 +1933,7 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                   <div className="p-5 bg-[#F3EDE2] dark:bg-[#211E19] border border-[#E5DCCB] dark:border-[#2E2A23] flex flex-col sm:flex-row sm:items-end gap-4">
                     <div className="flex-1">
                       <label className="block text-[12px] font-semibold text-[#141311] dark:text-[#F5EFE4] mb-1">
-                        Free Lagos Delivery Threshold (₦)
+                        Free Port Harcourt Delivery Threshold (₦)
                       </label>
                       <input
                         type="number"
@@ -1863,11 +1946,11 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                             freeLagosThresholdNgn: Math.max(0, Number(e.target.value)),
                           })
                         }
-                        className="w-full sm:w-56 px-3.5 py-2 text-[14px] bg-[#FAF7F2] dark:bg-[#191714] border dark:text-[#F5EFE4] dark:bg-[#1E1B17] border-[#D9CFC0] dark:border-[#3A352D] tabular-nums"
+                        className="w-full sm:w-56 px-3.5 py-2 text-[14px] bg-[#FAF7F2] dark:bg-[#1E1B17] border dark:text-[#F5EFE4] border-[#D9CFC0] dark:border-[#3A352D] tabular-nums"
                       />
                     </div>
                     <p className="text-[12.5px] text-[#686054] dark:text-[#A99F8F]">
-                      Applies automatically in the Shopping Bag drawer to zones marked as Lagos-eligible.
+                      Applies automatically in the Shopping Bag drawer to zones marked as Port Harcourt-eligible.
                     </p>
                   </div>
 
@@ -2097,7 +2180,51 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
                         onChange={(e) =>
                           setContentDraft({ ...contentDraft, footerAbout: e.target.value })
                         }
-                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#191714] border dark:text-[#F5EFE4] dark:bg-[#1E1B17] border-[#D9CFC0] dark:border-[#3A352D]"
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#1E1B17] border dark:text-[#F5EFE4] border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        Instagram Handle
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="@montuallure"
+                        value={contentDraft.instagramHandle}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, instagramHandle: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#1E1B17] border dark:text-[#F5EFE4] border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        CAC Registration No. (Optional)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. BN 1234567"
+                        value={contentDraft.cacNumber}
+                        onChange={(e) =>
+                          setContentDraft({ ...contentDraft, cacNumber: e.target.value })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#1E1B17] border dark:text-[#F5EFE4] border-[#D9CFC0] dark:border-[#3A352D]"
+                      />
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label className="block text-[12px] font-medium text-[#686054] dark:text-[#A99F8F] mb-1">
+                        48-Hour Exchange Policy Summary
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={contentDraft.exchangePolicySummary}
+                        onChange={(e) =>
+                          setContentDraft({
+                            ...contentDraft,
+                            exchangePolicySummary: e.target.value,
+                          })
+                        }
+                        className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF7F2] dark:bg-[#1E1B17] border dark:text-[#F5EFE4] border-[#D9CFC0] dark:border-[#3A352D]"
                       />
                     </div>
                     <div>

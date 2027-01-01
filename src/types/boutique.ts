@@ -6,6 +6,8 @@ export type CategoryId =
 
 export type FilterCategoryId = 'all' | 'new-arrivals' | CategoryId;
 
+export type OccasionId = 'owambe' | 'executive' | 'evening' | 'weekend';
+
 export type AtelierSilhouette =
   | 'loafer'
   | 'monkstrap'
@@ -29,6 +31,9 @@ export interface Product {
   colorName: string;
   colorHex: string;
   imageUrl?: string;
+  galleryUrls?: string[];
+  occasions?: OccasionId[];
+  dispatchNote?: string;
   silhouette: AtelierSilhouette;
   isNewArrival: boolean;
   isFeatured: boolean;
@@ -90,6 +95,15 @@ export interface AboutMetric {
   description: string;
 }
 
+export interface ReviewItem {
+  id: string;
+  author: string;
+  city: string;
+  quote: string;
+  pieceBought: string;
+  rating: number;
+}
+
 export interface SiteContent {
   brandName: string;
   tagline: string;
@@ -99,7 +113,6 @@ export interface SiteContent {
   address: string;
   openingHours: string;
   footerAbout: string;
-  instagramHandle?: string;
   tiktokHandle?: string;
   googleMapsUrl?: string;
   paymentMethodsNote?: string;
@@ -121,6 +134,10 @@ export interface SiteContent {
   aboutMetrics: AboutMetric[];
   freeLagosThresholdNgn: number;
   deliveryZones: DeliveryZone[];
+  cacNumber: string;
+  instagramHandle: string;
+  exchangePolicySummary: string;
+  reviews: ReviewItem[];
 }
 
 export type AdminTabId =

@@ -1,87 +1,141 @@
-import React, { useState } from 'react';
-import { Heart, Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
-import { FilterCategoryId, PageId, SiteContent } from '../types/boutique';
-import { buildWhatsAppUrl } from '../data/products';
+import React, { useRef } from 'react';
+import { Crosshair, Heart, Lock, Menu, Moon, ShoppingBag, Sun } from 'lucide-react';
+import { SiteContent } from '../types/boutique';
+import { BrandMonogram } from './BrandMonogram';
 
 interface HeaderProps {
   siteContent: SiteContent;
   bagCount: number;
-  savedCount: number;
+  wishlistCount: number;
   theme: 'light' | 'dark';
+  isOwnerUnlocked: boolean;
+  adminCursorActive: boolean;
   onToggleTheme: () => void;
+  onToggleAdminCursor: () => void;
+  onLockOwnerMode: () => void;
+  onUnlockOwnerGesture: () => void;
+  onOpenWishlist: () => void;
   onOpenCart: () => void;
-  onOpenSaved: () => void;
-  onNavigate: (page: PageId, category?: FilterCategoryId) => void;
+  onOpenSideMenu: () => void;
+  onGoHome?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   siteContent,
   bagCount,
-  savedCount,
+  wishlistCount,
   theme,
+  isOwnerUnlocked,
+  adminCursorActive,
   onToggleTheme,
+  onToggleAdminCursor,
+  onLockOwnerMode,
+  onUnlockOwnerGesture,
+  onOpenWishlist,
   onOpenCart,
-  onOpenSaved,
-  onNavigate,
+  onOpenSideMenu,
+  onGoHome,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const tapCountRef = useRef(0);
+  const tapResetRef = useRef<number | null>(null);
 
-  const handleDepartmentJump = (category: FilterCategoryId) => {
-    setMobileMenuOpen(false);
-    onNavigate('shop', category);
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (onGoHome) {
+      onGoHome();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Discreet 5-tap mobile gesture on the brand wordmark to toggle private Owner Mode
+    tapCountRef.current += 1;
+    if (tapResetRef.current) window.clearTimeout(tapResetRef.current);
+    if (tapCountRef.current >= 5) {
+      tapCountRef.current = 0;
+      onUnlockOwnerGesture();
+      return;
+    }
+    tapResetRef.current = window.setTimeout(() => {
+      tapCountRef.current = 0;
+    }, 1800);
   };
 
   return (
-    <header
-      className="relative md:sticky md:top-0 z-40 w-full bg-[#FAF7F2]/95 dark:bg-[#11100E]/95 backdrop-blur-md border-b border-[#E5DCCB] dark:border-[#2C2822] transition-colors"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-[70px] flex items-center justify-between gap-4 md:gap-8">
-        {/* Zone 1: Brand Wordmark + Mobile Department Drawer Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+    <header className="sticky top-0 z-40 w-full bg-[#FFFDF9]/95 dark:bg-[#0B0A08]/97 backdrop-blur-md border-b border-[#DFD5C3] dark:border-[#2E271F] transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-3 sm:px-8 h-14 sm:h-[68px] md:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+        {/* Left: Three-line Menu button + Brand wordmark */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
+            onClick={onOpenSideMenu}
             data-admin-ignore="true"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-xl text-[#141311] dark:text-[#F5EFE4] hover:text-[#8A6A2E] dark:hover:text-[#DFCCA2] transition-colors cursor-pointer"
-            aria-label={mobileMenuOpen ? 'Close departments menu' : 'Open departments menu'}
-            aria-expanded={mobileMenuOpen}
+            aria-label="Open boutique menu"
+            title="Menu"
+            className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 border border-[#D8CCB7] dark:border-[#3A3228] text-[#1C1A17] dark:text-[#E8CFA0] hover:border-[#8A6A2E] dark:hover:border-[#CFAF70] hover:bg-[#F3EDE2] dark:hover:bg-[#1B1814] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A667]"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Menu className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
           </button>
-
-          <button
-            type="button"
+          <a
+            href="#top"
             data-admin-section="contact"
             data-admin-focus="brand"
             data-admin-label="Brand Wordmark"
             data-admin-hint="Click to edit boutique name, tagline & WhatsApp contact"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onNavigate('home');
-            }}
-            className="font-serif text-[20px] sm:text-[26px] font-semibold tracking-[0.12em] text-[#141311] dark:text-[#F5EFE4] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6A2E] dark:focus-visible:outline-[#DFCCA2]"
+            onClick={handleBrandClick}
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 min-w-0 font-serif text-[13.5px] sm:text-[21px] md:text-[25px] font-semibold tracking-[0.04em] sm:tracking-[0.11em] text-[#1C1A17] dark:text-[#E8CFA0] hover:text-[#7A5B20] dark:hover:text-[#F4E3BC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A667]"
           >
-            {siteContent.brandName}
-          </button>
+            <BrandMonogram className="w-[22px] h-[22px] sm:w-[29px] sm:h-[29px]" />
+            <span className="truncate">{siteContent.brandName}</span>
+          </a>
         </div>
 
-        {/* Zone 2: Quiet Shopper Controls (Saved, Theme Toggle) & Bag CTA */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0" data-admin-ignore="true">
+        {/* Right: Private Owner Controls + Saved + Theme + Bag */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" data-admin-ignore="true">
+          {isOwnerUnlocked && (
+            <>
+              <button
+                type="button"
+                onClick={onToggleAdminCursor}
+                aria-pressed={adminCursorActive}
+                aria-label={
+                  adminCursorActive ? 'Exit Admin Cursor mode' : 'Turn on Admin Cursor mode'
+                }
+                title={
+                  adminCursorActive
+                    ? 'Exit Admin Cursor (Esc)'
+                    : 'Owner Admin Cursor (Ctrl+Shift+A)'
+                }
+                className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 border transition-colors cursor-pointer shrink-0 ${
+                  adminCursorActive
+                    ? 'bg-[#1C1A17] dark:bg-[#CFAF70] border-[#1C1A17] dark:border-[#CFAF70] text-[#FAF7F2] dark:text-[#0E0C0A]'
+                    : 'border-[#D8CCB7] dark:border-[#3A3228] text-[#8A6A2E] dark:text-[#E8CFA0] hover:border-[#1C1A17] dark:hover:border-[#CFAF70]'
+                }`}
+              >
+                <Crosshair className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onLockOwnerMode}
+                aria-label="Hide owner controls"
+                title="Hide owner controls"
+                className="hidden sm:inline-flex items-center justify-center w-9 h-9 border border-[#D8CCB7] dark:border-[#3A3228] text-[#5A5247] dark:text-[#C8BFAF] hover:border-[#1C1A17] dark:hover:border-[#CFAF70] hover:text-[#1C1A17] dark:hover:text-[#E8CFA0] transition-colors cursor-pointer shrink-0"
+              >
+                <Lock className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
 
           <button
             type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenSaved();
-            }}
-            aria-label={`View saved favorites (${savedCount})`}
-            title={`Saved (${savedCount})`}
-            className="relative inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#DDD3C1] dark:border-[#34302A] text-[#24211D] dark:text-[#DFCCA2] hover:border-[#141311] dark:hover:border-[#DFCCA2] transition-colors cursor-pointer shrink-0"
+            onClick={onOpenWishlist}
+            aria-label={`Open saved pieces (${wishlistCount})`}
+            title="Saved selection"
+            className="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 border border-[#D8CCB7] dark:border-[#3A3228] text-[#1C1A17] dark:text-[#EFE8DA] hover:border-[#8A6A2E] dark:hover:border-[#CFAF70] hover:bg-[#F3EDE2] dark:hover:bg-[#1B1814] transition-colors cursor-pointer shrink-0"
           >
-            <Heart className={`w-4 h-4 ${savedCount > 0 ? 'fill-[#C6A667] text-[#8A6A2E] dark:text-[#DFCCA2]' : ''}`} />
-            {savedCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#8A6A2E] dark:bg-[#C6A667] text-[#FAF7F2] dark:text-[#141311] text-[10px] font-semibold tabular-nums flex items-center justify-center leading-none">
-                {savedCount}
+            <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            {wishlistCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-0.5 bg-[#1C1A17] dark:bg-[#CFAF70] text-[#FAF7F2] dark:text-[#0E0C0A] text-[9px] font-bold flex items-center justify-center tabular-nums leading-none">
+                {wishlistCount}
               </span>
             )}
           </button>
@@ -90,76 +144,28 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[#DDD3C1] dark:border-[#34302A] text-[#24211D] dark:text-[#DFCCA2] hover:border-[#141311] dark:hover:border-[#DFCCA2] transition-colors cursor-pointer shrink-0"
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 border border-[#D8CCB7] dark:border-[#CFAF70]/60 bg-[#FAF7F2] dark:bg-[#1B1712] text-[#7A5B20] dark:text-[#E8CFA0] hover:border-[#1C1A17] dark:hover:border-[#E8CFA0] transition-colors cursor-pointer shrink-0"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            )}
           </button>
 
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#141311] dark:bg-[#C6A667] text-[#FAF7F2] dark:text-[#141311] hover:bg-[#2A2621] dark:hover:bg-[#D4B67B] px-3.5 sm:px-4 py-2 text-[12px] font-semibold tracking-[0.06em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A6A2E]"
+            className="relative inline-flex items-center justify-center gap-1 sm:gap-2 bg-[#1C1A17] hover:bg-[#2F2B25] dark:bg-[#CFAF70] dark:hover:bg-[#DFC186] text-[#FAF7F2] dark:text-[#0E0C0A] h-8 sm:h-9 px-2 sm:px-3.5 text-[11px] sm:text-[12px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6A667]"
             aria-label={`Open shopping bag with ${bagCount} items`}
           >
-            <ShoppingBag className="w-4 h-4 text-[#DFCCA2] dark:text-[#141311]" />
-            <span className="tabular-nums">Bag ({bagCount})</span>
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#DFCCA2] dark:text-[#0E0C0A] shrink-0" />
+            <span className="hidden sm:inline tabular-nums">Bag ({bagCount})</span>
+            <span className="sm:hidden tabular-nums">{bagCount}</span>
           </button>
         </div>
       </div>
-
-      {/* Mobile department drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E5DCCB] dark:border-[#2C2822] bg-[#FAF7F2] dark:bg-[#161411] px-5 py-4">
-          <p className="text-[10.5px] uppercase tracking-[0.16em] text-[#8A6A2E] dark:text-[#DFCCA2] font-semibold mb-2">
-            Shop by Department
-          </p>
-          <div className="flex flex-col space-y-0.5">
-            <button
-              type="button"
-              onClick={() => handleDepartmentJump('mens-shoes')}
-              className="text-left py-2.5 text-[14px] text-[#3F3A32] dark:text-[#CFC6B6] border-b border-[#EDE6DA] dark:border-[#2C2822]"
-            >
-              Men&apos;s Shoes
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDepartmentJump('mens-clothing')}
-              className="text-left py-2.5 text-[14px] text-[#3F3A32] dark:text-[#CFC6B6] border-b border-[#EDE6DA] dark:border-[#2C2822]"
-            >
-              Men&apos;s Clothing
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDepartmentJump('womens-clothing')}
-              className="text-left py-2.5 text-[14px] text-[#3F3A32] dark:text-[#CFC6B6] border-b border-[#EDE6DA] dark:border-[#2C2822]"
-            >
-              Women&apos;s Clothing
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDepartmentJump('bags')}
-              className="text-left py-2.5 text-[14px] text-[#3F3A32] dark:text-[#CFC6B6] border-b border-[#EDE6DA] dark:border-[#2C2822]"
-            >
-              Bags &amp; Handbags
-            </button>
-            <a
-              href={buildWhatsAppUrl(
-                `Hello ${siteContent.brandName}, I would like to make an enquiry.`,
-                siteContent.whatsappIntl
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pt-3 text-[13px] text-[#4B443B] dark:text-[#C8BFAF]"
-            >
-              WhatsApp Concierge:{' '}
-              <span className="font-semibold text-[#141311] dark:text-[#FAF7F2] tabular-nums">
-                {siteContent.whatsappDisplay}
-              </span>
-            </a>
-          </div>
-        </div>
-      )}
     </header>
   );
 };

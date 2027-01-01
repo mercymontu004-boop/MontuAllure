@@ -27,21 +27,21 @@
   }
 
   html.dark {
-    background-color: #11100E;
-    color: #EAE2D3;
+    background-color: #0E0C0A;
+    color: #F3ECE0;
     color-scheme: dark;
   }
 
   body {
     overflow-x: hidden;
     background-color: #FAF7F2;
-    color: #24211D;
-    transition: background-color 180ms ease, color 180ms ease;
+    color: #1C1A17;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   html.dark body {
-    background-color: #11100E;
-    color: #EAE2D3;
+    background-color: #0E0C0A;
+    color: #F3ECE0;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -57,6 +57,42 @@
   text-wrap: balance;
 }
 
+@keyframes montu-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes montu-kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.montu-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: montu-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.montu-marquee-wrap:hover .montu-marquee-track,
+.montu-marquee-wrap:focus-within .montu-marquee-track,
+.montu-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.montu-kenburns {
+  animation: montu-kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -65,6 +101,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .montu-marquee-track {
+    animation: none;
+  }
+  .montu-kenburns {
+    animation: none;
   }
 }
 

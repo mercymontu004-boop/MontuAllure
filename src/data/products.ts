@@ -1,24 +1,28 @@
 import {
   CategoryId,
   DeliveryZone,
+  OccasionId,
   OrderStatus,
   Product,
+  ReviewItem,
   SiteContent,
 } from '../types/boutique';
 
-export const BOUTIQUE_PHONE_DISPLAY = '09029175250';
-export const BOUTIQUE_PHONE_INTL = '2349029175250';
-export const BOUTIQUE_EMAIL = 'concierge@montuallure.ng';
-export const BOUTIQUE_ADDRESS = '14 Admiralty Way, Lekki Phase 1, Lagos, Nigeria';
+export const BOUTIQUE_PHONE_DISPLAY = '09029165250';
+export const BOUTIQUE_PHONE_INTL = '2349029165250';
+export const BOUTIQUE_EMAIL = 'mercymontu25@gmail.com';
+export const BOUTIQUE_ADDRESS = 'Port Harcourt, Rivers State, Nigeria';
 export const HERO_IMAGE_URL = '/src/assets/images/hero_montu_allure_1798670168537.jpg';
 
 export const STORAGE_KEYS = {
   PRODUCTS: 'montu_allure_products_v1',
   CART: 'montu_allure_cart_v1',
-  WISHLIST: 'montu_allure_wishlist_v1',
   SITE_CONTENT: 'montu_allure_site_content_v1',
   ORDERS: 'montu_allure_orders_v1',
   THEME: 'montu_allure_theme_v1',
+  WISHLIST: 'montu_allure_wishlist_v1',
+  RECENTLY_VIEWED: 'montu_allure_recent_v1',
+  OWNER_UNLOCKED: 'montu_allure_owner_mode_v1',
 };
 
 export const CATEGORY_LABELS: Record<CategoryId, string> = {
@@ -27,6 +31,43 @@ export const CATEGORY_LABELS: Record<CategoryId, string> = {
   'womens-clothing': "Women's Clothing",
   bags: 'Bags & Handbags',
 };
+
+export const OCCASION_LABELS: Record<OccasionId, string> = {
+  owambe: 'Owambe & Weddings',
+  executive: 'Executive & Work',
+  evening: 'Evening & Gala',
+  weekend: 'Weekend & Resort',
+};
+
+export const DEFAULT_REVIEWS: ReviewItem[] = [
+  {
+    id: 'rev-1',
+    author: 'Chinedu O.',
+    city: 'GRA Phase 2, Port Harcourt',
+    quote:
+      'Ordered the Aureus Gold-Bit Loafer in EU 43 on WhatsApp and it arrived the very next afternoon neatly boxed. Leather quality exceeded my expectations.',
+    pieceBought: 'Aureus Gold-Bit Loafer',
+    rating: 5,
+  },
+  {
+    id: 'rev-2',
+    author: 'Adaeze N.',
+    city: 'Wuse II, Abuja',
+    quote:
+      'The Celeste Silk Gown draped effortlessly for my sister’s reception. Having quick size guidance before ordering made everything stress-free.',
+    pieceBought: 'Celeste Champagne Silk Gown',
+    rating: 5,
+  },
+  {
+    id: 'rev-3',
+    author: 'Tunde A.',
+    city: 'Victoria Island, Lagos',
+    quote:
+      'The stitching and weight on the Charcoal Agbada felt truly bespoke. Packaging was refined and tracking updates were prompt from Port Harcourt.',
+    pieceBought: 'Sovereign Three-Piece Agbada',
+    rating: 5,
+  },
+];
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   pending: 'Pending',
@@ -38,30 +79,30 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 
 export const DELIVERY_ZONES: DeliveryZone[] = [
   {
-    id: 'lagos-island',
-    label: 'Lagos Island (VI, Ikoyi, Lekki, Ajah)',
+    id: 'ph-central',
+    label: 'Port Harcourt Central (GRA, Old GRA, Trans-Amadi, Rumuola)',
+    estimate: 'Same day – 24 hours',
+    feeNgn: 3500,
+    freeThresholdNgn: 200000,
+  },
+  {
+    id: 'ph-outskirts',
+    label: 'Port Harcourt Greater Area (Choba, Rumuokoro, Eleme, Eneka)',
     estimate: '24–48 hours',
     feeNgn: 4500,
     freeThresholdNgn: 200000,
   },
   {
-    id: 'lagos-mainland',
-    label: 'Lagos Mainland (Ikeja, Yaba, Surulere, Gbagada)',
-    estimate: '24–48 hours',
-    feeNgn: 5500,
-    freeThresholdNgn: 200000,
+    id: 'lagos',
+    label: 'Lagos State',
+    estimate: '2–4 working days',
+    feeNgn: 8500,
   },
   {
     id: 'abuja',
     label: 'Abuja FCT',
     estimate: '2–4 working days',
     feeNgn: 8500,
-  },
-  {
-    id: 'port-harcourt',
-    label: 'Port Harcourt',
-    estimate: '2–4 working days',
-    feeNgn: 9000,
   },
   {
     id: 'nationwide',
@@ -71,7 +112,7 @@ export const DELIVERY_ZONES: DeliveryZone[] = [
   },
   {
     id: 'pickup',
-    label: 'Lekki Boutique Pickup',
+    label: 'Port Harcourt Boutique Pickup',
     estimate: 'Ready same day',
     feeNgn: 0,
   },
@@ -87,15 +128,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   openingHours: 'Mon – Sat: 9:30am – 7:00pm · Sun: 1:00pm – 6:00pm',
   footerAbout:
     "A modern Nigerian fashion boutique curating men's shoes, tailored menswear, women's occasion wear, and structured leather handbags.",
-  instagramHandle: '@montuallure',
-  tiktokHandle: '@montuallure',
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=14+Admiralty+Way+Lekki+Phase+1+Lagos+Nigeria',
-  paymentMethodsNote:
-    'Instant NGN Bank Transfer, POS on Lekki Pickup, or Verified Pay-on-Delivery within Lagos.',
-  returnPolicySummary:
-    'Unworn pieces with original tags and packaging qualify for a 48-hour size exchange or boutique credit. Custom-tailored Senator & Agbada orders include complimentary fitting adjustments in Lekki.',
-  heroKicker: 'Lagos Boutique · Nationwide Delivery',
+  heroKicker: 'Port Harcourt Boutique · Nationwide Delivery',
   heroHeadline: 'Elegance in Every Detail.',
   heroSubtitle:
     "Curated men's footwear, tailored menswear, refined women's occasion wear, and structured leather handbags—delivered with care across Nigeria.",
@@ -111,7 +144,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   aboutParagraph1:
     "Founded for discerning gentlemen and women across Nigeria, MONTU ALLURE brings together timeless silhouettes, supple leathers, and crisp tailoring under one roof. From hand-finished loafers and tailored senator wear to luminous evening gowns and structured handbags, every piece is carefully inspected before it reaches your hands.",
   aboutParagraph2:
-    'Shopping with us is personal and effortless. Browse online, add your preferred sizes to your bag, and confirm your order directly with our boutique concierge on WhatsApp for swift Lagos dispatch or reliable nationwide delivery.',
+    'Shopping with us is personal and effortless. Browse online, add your preferred sizes to your bag, and confirm your order directly with our boutique concierge on WhatsApp for swift Port Harcourt dispatch or reliable nationwide delivery.',
   aboutMetrics: [
     {
       value: '4',
@@ -119,15 +152,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       description: "Men's shoes, men's clothing, women's clothing, and fine bags.",
     },
     {
-      value: '48 hrs',
-      label: 'Lagos Dispatch',
+      value: '24–48 hrs',
+      label: 'PH Dispatch',
       description:
-        'Prompt courier delivery across Lagos Island & Mainland, 3–5 days nationwide.',
+        'Prompt courier delivery across Port Harcourt, 2–5 days nationwide.',
     },
     {
       value: '₦200k',
-      label: 'Free Lagos Delivery',
-      description: 'Complimentary shipping on eligible Lagos orders above ₦200,000.',
+      label: 'Free PH Delivery',
+      description: 'Complimentary shipping on eligible Port Harcourt orders above ₦200,000.',
     },
     {
       value: 'Direct',
@@ -137,6 +170,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   ],
   freeLagosThresholdNgn: 200000,
   deliveryZones: DELIVERY_ZONES,
+  cacNumber: '',
+  instagramHandle: '@montuallure',
+  exchangePolicySummary:
+    'Ready-to-wear pieces may be exchanged for another size within 48 hours of delivery provided items remain unworn, unwashed, and in original packaging with tags intact.',
+  reviews: DEFAULT_REVIEWS,
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
@@ -152,6 +190,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     colorName: 'Obsidian Black',
     colorHex: '#181614',
     imageUrl: '/src/assets/images/product_mens_loafers_1798670169259.jpg',
+    occasions: ['executive', 'owambe', 'evening'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'loafer',
     isNewArrival: true,
     isFeatured: true,
@@ -170,6 +210,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     colorName: 'Jet Black & Champagne',
     colorHex: '#1E1C1A',
     imageUrl: '/src/assets/images/product_mens_senator_1798670168667.jpg',
+    occasions: ['owambe', 'evening'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'senator',
     isNewArrival: true,
     isFeatured: true,
@@ -188,6 +230,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     colorName: 'Champagne Gold',
     colorHex: '#D9C08C',
     imageUrl: '/src/assets/images/product_womens_silk_gown_1798670170047.jpg',
+    occasions: ['owambe', 'evening'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'gown',
     isNewArrival: true,
     isFeatured: true,
@@ -206,6 +250,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     colorName: 'Obsidian Black',
     colorHex: '#171614',
     imageUrl: '/src/assets/images/product_black_handbag_1798670170805.jpg',
+    occasions: ['executive', 'evening', 'owambe'],
+    dispatchNote: 'Ready to ship · Signature dust bag',
     silhouette: 'handbag',
     isNewArrival: true,
     isFeatured: true,
@@ -224,6 +270,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     colorName: 'Warm Ivory',
     colorHex: '#EDE3D0',
     imageUrl: '/src/assets/images/product_ivory_handbag_1798670169314.jpg',
+    occasions: ['evening', 'owambe', 'weekend'],
+    dispatchNote: 'Ready to ship · Signature dust bag',
     silhouette: 'clutch',
     isNewArrival: true,
     isFeatured: false,
@@ -241,6 +289,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
     colorName: 'Dark Espresso',
     colorHex: '#3D2B22',
+    imageUrl: '/src/assets/images/product_espresso_monkstrap_1798798311014.jpg',
+    occasions: ['executive', 'owambe'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'monkstrap',
     isNewArrival: false,
     isFeatured: false,
@@ -253,11 +304,14 @@ export const DEFAULT_PRODUCTS: Product[] = [
     category: 'mens-shoes',
     priceNgn: 86000,
     description:
-      'Soft sand-taupe velvet suede slip-on featuring hand-tied tassels and a flexible cushioned sole crafted for Lagos weekends, resort lounges, and smart-casual tailoring.',
+      'Soft sand-taupe velvet suede slip-on featuring hand-tied tassels and a flexible cushioned sole crafted for city weekends, resort lounges, and smart-casual tailoring.',
     craftsmanshipNote: 'Water-resistant brushed suede · Hand-stitched apron · Flexible driving sole',
     sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
     colorName: 'Warm Taupe',
     colorHex: '#8E7B64',
+    imageUrl: '/src/assets/images/product_taupe_suede_loafer_1798798311441.jpg',
+    occasions: ['weekend', 'executive'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'loafer',
     isNewArrival: false,
     isFeatured: false,
@@ -275,6 +329,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['M', 'L', 'XL', 'XXL'],
     colorName: 'Warm Ivory',
     colorHex: '#E8DFCF',
+    imageUrl: '/src/assets/images/product_ivory_safari_suit_1798798310744.jpg',
+    occasions: ['weekend', 'owambe'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'blazer',
     isNewArrival: true,
     isFeatured: false,
@@ -292,6 +349,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['M', 'L', 'XL', 'XXL'],
     colorName: 'Charcoal Gold',
     colorHex: '#2C2A27',
+    imageUrl: '/src/assets/images/product_charcoal_agbada_1798798311265.jpg',
+    occasions: ['owambe', 'evening'],
+    dispatchNote: 'Made-to-order finish · Ships in 3–5 days',
     silhouette: 'agbada',
     isNewArrival: false,
     isFeatured: false,
@@ -309,6 +369,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['UK 8', 'UK 10', 'UK 12', 'UK 14', 'UK 16'],
     colorName: 'Soft Champagne',
     colorHex: '#E4D2AF',
+    imageUrl: '/src/assets/images/product_champagne_blouse_1798798312408.jpg',
+    occasions: ['executive', 'weekend', 'evening'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'blouse',
     isNewArrival: false,
     isFeatured: false,
@@ -326,6 +389,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['UK 8', 'UK 10', 'UK 12', 'UK 14', 'UK 16'],
     colorName: 'Obsidian Black',
     colorHex: '#151412',
+    imageUrl: '/src/assets/images/product_onyx_cape_dress_1798798312030.jpg',
+    occasions: ['evening', 'owambe'],
+    dispatchNote: 'Ready to ship · 24–48 hrs in PH',
     silhouette: 'gown',
     isNewArrival: true,
     isFeatured: false,
@@ -343,6 +409,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     sizes: ['Large (38cm)'],
     colorName: 'Bronze Cognac',
     colorHex: '#7A5536',
+    imageUrl: '/src/assets/images/product_cognac_tote_bag_1798798311595.jpg',
+    occasions: ['executive', 'weekend'],
+    dispatchNote: 'Ready to ship · Signature dust bag',
     silhouette: 'tote',
     isNewArrival: false,
     isFeatured: false,
@@ -400,61 +469,3 @@ export function generateOrderRef(): string {
   const num = Math.floor(1000 + Math.random() * 9000);
   return `MA-${num}`;
 }
-
-export interface SizeGuideData {
-  title: string;
-  headers: string[];
-  rows: string[][];
-  fitNote: string;
-}
-
-export const SIZE_GUIDES: Record<CategoryId, SizeGuideData> = {
-  'mens-shoes': {
-    title: "Men's Footwear Conversion (EU / UK / Foot Length)",
-    headers: ['EU', 'UK', 'US', 'Foot Length'],
-    rows: [
-      ['EU 40', '6.5', '7.5', '25.4 cm'],
-      ['EU 41', '7.5', '8.5', '26.0 cm'],
-      ['EU 42', '8', '9', '26.7 cm'],
-      ['EU 43', '9', '10', '27.3 cm'],
-      ['EU 44', '9.5', '10.5', '28.0 cm'],
-      ['EU 45', '10.5', '11.5', '28.7 cm'],
-    ],
-    fitNote: 'True to European dress-shoe sizing. If between sizes or wearing thick socks, size up.',
-  },
-  'mens-clothing': {
-    title: "Men's Tailoring Measurements (Inches)",
-    headers: ['Size', 'Chest', 'Shoulder', 'Length'],
-    rows: [
-      ['S', '38"', '17.0"', '34"'],
-      ['M', '40–41"', '17.8"', '35"'],
-      ['L', '42–43"', '18.5"', '36"'],
-      ['XL', '44–46"', '19.3"', '37"'],
-      ['XXL', '47–49"', '20.2"', '38"'],
-    ],
-    fitNote: 'Cut for a clean, breathable silhouette. Custom sleeve or trouser lengths can be requested on WhatsApp.',
-  },
-  'womens-clothing': {
-    title: "Women's Occasion Sizing (UK / Measurements)",
-    headers: ['UK Size', 'Bust', 'Waist', 'Hips'],
-    rows: [
-      ['UK 8', '33–34"', '26–27"', '36–37"'],
-      ['UK 10', '35–36"', '28–29"', '38–39"'],
-      ['UK 12', '37–38"', '30–31"', '40–41"'],
-      ['UK 14', '39–41"', '32–34"', '42–44"'],
-      ['UK 16', '42–44"', '35–37"', '45–47"'],
-    ],
-    fitNote: 'Tailored UK fit. Message our concierge for exact dress length or bust/hip guidance.',
-  },
-  bags: {
-    title: 'Bag Dimensions & Everyday Capacity',
-    headers: ['Format', 'Width', 'Height', 'Fits'],
-    rows: [
-      ['Mini (22cm)', '22 cm', '16 cm', 'Phone, cards, keys, compact'],
-      ['One Size (24cm)', '24 cm', '17 cm', 'Pro Max phone, wallet, sunglasses'],
-      ['Classic (28cm)', '28 cm', '21 cm', 'All essentials, small tablet, pouch'],
-      ['Large (38cm)', '38 cm', '28 cm', '14" laptop, notebook, cosmetics'],
-    ],
-    fitNote: 'Each structured leather bag ships with a protective cotton dust bag.',
-  },
-};

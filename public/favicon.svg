@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4E3BC"/>
+      <stop offset="50%" stop-color="#C9A55C"/>
+      <stop offset="100%" stop-color="#8A6A2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" fill="#12100D"/>
+  <polygon points="23,4 57,4 76,23 76,57 57,76 23,76 4,57 4,23" stroke="url(#g)" stroke-width="2.4"/>
+  <polygon points="25.5,9.5 54.5,9.5 70.5,25.5 70.5,54.5 54.5,70.5 25.5,70.5 9.5,54.5 9.5,25.5" stroke="url(#g)" stroke-width="1" stroke-opacity="0.7"/>
+  <path d="M40 13.5 L41.2 17.8 L45.5 19 L41.2 20.2 L40 24.5 L38.8 20.2 L34.5 19 L38.8 17.8 Z" fill="url(#g)"/>
+  <path d="M17.5 56.5 H23.5 M20.5 56.5 V31.5 M17.5 31.5 H23.2 M21.2 31.8 L34.2 52.8 L45.6 32.6" stroke="#F4E3BC" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M31.5 56.5 L45.8 27.5 L60.2 56.5 M56.8 56.5 H63" stroke="url(#g)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34.8 46.8 H55.6" stroke="#E8CFA0" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M40 61.5 L42.5 64 L40 66.5 L37.5 64 Z" fill="url(#g)"/>
+</svg>
